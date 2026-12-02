@@ -14,11 +14,21 @@
   const scrollTopBtn = document.getElementById('jip-scroll-top');
   const scrollProgressEl = document.querySelector('.jip-scroll-progress');
 
+  let lastScrollY = window.scrollY || window.pageYOffset || 0;
+
   function handleScroll() {
-    const y = window.scrollY || window.pageYOffset;
+    const y = window.scrollY || window.pageYOffset || 0;
     if (header) {
       header.classList.toggle('is-scrolled', y > 24);
+      if (y <= 80) {
+        header.classList.remove('is-hidden');
+      } else if (y > lastScrollY + 6 && y > 120) {
+        header.classList.add('is-hidden');
+      } else if (y < lastScrollY - 4) {
+        header.classList.remove('is-hidden');
+      }
     }
+    lastScrollY = y;
     if (scrollTopBtn) {
       scrollTopBtn.classList.toggle('is-visible', y > 320);
     }
@@ -327,47 +337,96 @@
      10. QUOTE / CONTACT FORMS & NEWSLETTER VALIDATION + DISPATCH
   ========================================================================= */
   document.querySelectorAll('.jip-quote-handler').forEach((form) => {
+    const nameInput = form.querySelector('[name="name"]');
+    const phoneInput = form.querySelector('[name="phone"]');
+    const emailInput = form.querySelector('[name="email"]');
+    const productInput = form.querySelector('[name="subject"]');
+
+    const setFieldError = (input, msg) => {
+      if (!input) return;
+      const field = input.closest('.jip-field');
+      if (!field) return;
+      const errEl = field.querySelector('.jip-field-error');
+      if (msg) {
+        field.classList.add('has-error');
+        if (errEl) errEl.textContent = msg;
+      } else {
+        field.classList.remove('has-error');
+        if (errEl) errEl.textContent = '';
+      }
+    };
+
+    if (phoneInput) {
+      phoneInput.addEventListener('input', () => {
+        const digitsOnly = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        if (phoneInput.value !== digitsOnly) {
+          phoneInput.value = digitsOnly;
+        }
+        if (digitsOnly.length === 10) setFieldError(phoneInput, '');
+      });
+    }
+
+    [nameInput, emailInput, productInput].forEach((input) => {
+      if (!input) return;
+      input.addEventListener('input', () => setFieldError(input, ''));
+      input.addEventListener('change', () => setFieldError(input, ''));
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const feedback = form.querySelector('.jip-form-feedback');
-      const nameInput = form.querySelector('[name="name"]');
-      const phoneInput = form.querySelector('[name="phone"]');
-      const emailInput = form.querySelector('[name="email"]');
-      const productInput = form.querySelector('[name="subject"]');
       const messageInput = form.querySelector('[name="message"]');
 
       const name = nameInput ? nameInput.value.trim() : '';
-      const phone = phoneInput ? phoneInput.value.trim() : '';
+      const phone = phoneInput ? phoneInput.value.replace(/\D/g, '').slice(0, 10) : '';
+      if (phoneInput) phoneInput.value = phone;
       const email = emailInput ? emailInput.value.trim() : '';
-      const product = productInput ? productInput.value.trim() : 'Thermocol Packaging';
+      const product = productInput ? productInput.value.trim() : '';
       const message = messageInput ? messageInput.value.trim() : '';
 
-      const missingRequired =
-        !name ||
-        !phone ||
-        (emailInput && emailInput.hasAttribute('required') && !email) ||
-        (productInput && productInput.hasAttribute('required') && !product) ||
-        (messageInput && messageInput.hasAttribute('required') && !message);
+      let hasError = false;
 
-      if (missingRequired) {
-        if (feedback) {
-          feedback.className = 'jip-form-feedback is-error';
-          feedback.textContent = 'Please complete all required fields before submitting.';
-        }
-        return;
+      if (!name || name.length < 2 || !/^[A-Za-z\s.]{2,}$/.test(name)) {
+        setFieldError(nameInput, 'Enter a valid full name (letters only, min 2 chars).');
+        hasError = true;
+      } else {
+        setFieldError(nameInput, '');
+      }
+
+      if (!/^\d{10}$/.test(phone)) {
+        setFieldError(phoneInput, 'Enter a valid 10-digit mobile number.');
+        hasError = true;
+      } else {
+        setFieldError(phoneInput, '');
       }
 
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError(emailInput, 'Enter a valid email address.');
+        hasError = true;
+      } else {
+        setFieldError(emailInput, '');
+      }
+
+      if (productInput && productInput.hasAttribute('required') && !product) {
+        setFieldError(productInput, 'Please select an EPS product category.');
+        hasError = true;
+      } else {
+        setFieldError(productInput, '');
+      }
+
+      if (hasError) {
         if (feedback) {
           feedback.className = 'jip-form-feedback is-error';
-          feedback.textContent = 'Please enter a valid email address.';
+          feedback.textContent = 'Please fix the highlighted fields above before submitting.';
         }
         return;
       }
 
-      const summaryText = `Hello Jaypee Industrial Packaging, I would like a quote.\nName: ${name}\nPhone: ${phone}${email ? `\nEmail: ${email}` : ''}\nProduct: ${product}\nDetails: ${message}`;
+      const fullPhone = `+91 ${phone}`;
+      const productLabel = product || 'Thermocol Packaging';
+      const summaryText = `Hello Jaypee Industrial Packaging, I would like a quote.\nName: ${name}\nPhone: ${fullPhone}${email ? `\nEmail: ${email}` : ''}\nProduct: ${productLabel}\nDetails: ${message}`;
       const waHref = `https://wa.me/919442648428?text=${encodeURIComponent(summaryText)}`;
-      const mailHref = `mailto:pondyinsulation@gmail.com?subject=${encodeURIComponent(`Quote Request: ${product}`)}&body=${encodeURIComponent(summaryText)}`;
+      const mailHref = `mailto:pondyinsulation@gmail.com?subject=${encodeURIComponent(`Quote Request: ${productLabel}`)}&body=${encodeURIComponent(summaryText)}`;
 
       let serverDelivered = false;
       const actionUrl = form.getAttribute('action');
