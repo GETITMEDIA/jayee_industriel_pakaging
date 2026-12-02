@@ -197,63 +197,8 @@
   }
 
   /* =========================================================================
-     6. HOME TESTIMONIAL SWITCHER (VERIFIED CLIENT QUOTES)
+     6. GOOGLE REVIEWS MARQUEE (PURE CSS AUTO-SCROLL + HOVER PAUSE)
   ========================================================================= */
-  const quoteTabs = document.querySelectorAll('[data-quote-idx]');
-  const quoteTextEl = document.getElementById('jip-active-quote');
-  const quoteAuthorEl = document.getElementById('jip-active-author');
-  const quoteSectorEl = document.getElementById('jip-active-sector');
-  const quotePrevBtn = document.getElementById('jip-quote-prev');
-  const quoteNextBtn = document.getElementById('jip-quote-next');
-
-  const quotes = [
-    {
-      author: 'Reka',
-      sector: 'Fragile Glassware & Commercial Shipping',
-      text: '“The thermocol packaging we received was of excellent quality. It provided strong protection for our fragile glassware during shipping. Highly recommended for businesses looking for reliable packaging materials.”'
-    },
-    {
-      author: 'Ravi',
-      sector: 'Construction & Thermal Building Insulation',
-      text: '“We used thermocol insulation panels for our building project, and they performed exceptionally well in reducing heat. The material was lightweight yet effective—a great choice for energy-efficient buildings.”'
-    },
-    {
-      author: 'Pavi',
-      sector: 'Custom Event & Decorative Fabrication',
-      text: '“The customized thermocol designs we ordered for a wedding event were beautifully crafted. The finishing was smooth, and the delivery was right on time. We will definitely order again for future events.”'
-    },
-    {
-      author: 'Siva',
-      sector: 'Dairy Cold-Chain & Perishable Logistics',
-      text: '“We purchased thermocol ice boxes for transporting dairy products, and they maintained the temperature perfectly. The durability and insulation were top-notch—essential for perishable goods storage.”'
-    }
-  ];
-
-  let currentQuoteIdx = 0;
-
-  function renderQuote(idx) {
-    if (!quoteTextEl || !quoteAuthorEl || !quoteSectorEl) return;
-    currentQuoteIdx = (idx + quotes.length) % quotes.length;
-    const item = quotes[currentQuoteIdx];
-    quoteTextEl.textContent = item.text;
-    quoteAuthorEl.textContent = item.author;
-    quoteSectorEl.textContent = item.sector;
-
-    quoteTabs.forEach((tab, i) => {
-      const active = i === currentQuoteIdx;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-  }
-
-  quoteTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      renderQuote(parseInt(tab.getAttribute('data-quote-idx'), 10));
-    });
-  });
-
-  if (quotePrevBtn) quotePrevBtn.addEventListener('click', () => renderQuote(currentQuoteIdx - 1));
-  if (quoteNextBtn) quoteNextBtn.addEventListener('click', () => renderQuote(currentQuoteIdx + 1));
 
   /* =========================================================================
      7. ABOUT PAGE: INTERACTIVE CAD EXPLORER & FAQ ACCORDION
@@ -497,74 +442,45 @@
     });
   }
 
-  const stageBtns = document.querySelectorAll('[data-stage-idx]');
-  const stageImg = document.getElementById('jip-stage-img');
-  const stageSpec = document.getElementById('jip-stage-spec');
-  const stageTitle = document.getElementById('jip-stage-title');
-  const stageDesc = document.getElementById('jip-stage-desc');
-  const stageLink = document.getElementById('jip-stage-link');
-
-  const verticalItems = [
-    {
-      img: 'assets/img/generated/cold-chain-seafood.jpg',
-      alt: '1 Meter EPS insulated fish and seafood export box',
-      spec: '1 METER FISH BOX · 52L – 120L',
-      title: 'Heavy-Duty Seafood & Cold-Chain Export Boxes',
-      desc: 'Reinforced ribbed sidewalls and deep interlocking lids (up to 1040 × 380 × 305 mm outer) engineered to preserve perishables over extended transit.',
-      href: 'services.html#catalog'
-    },
-    {
-      img: 'assets/img/images/32.webp',
-      alt: 'Compact pharmaceutical and dairy EPS insulated container',
-      spec: '10L · 20L · 28L · 32L CONTAINERS',
-      title: 'Pharma, Dairy & Compact Thermal Enclosures',
-      desc: 'Thick-walled molded enclosures designed for vaccines, diagnostics, dairy shipments, and delicate glassware transit.',
-      href: 'services.html#catalog'
-    },
-    {
-      img: 'assets/img/generated/pipe-hvac-insulation.jpg',
-      alt: 'EPS cylindrical pipe insulation half-shells and thermal wall slabs',
-      spec: 'PONDY INSULATION LINE · SINCE 2007',
-      title: 'HVAC & Pipeline Thermal Insulation Shells',
-      desc: 'Precision-cut cylindrical EPS half-shells and high-density slabs maintaining temperature across hot and chilled industrial pipelines.',
-      href: 'services.html#divisions'
-    },
-    {
-      img: 'assets/img/generated/custom-molding-facility.jpg',
-      alt: 'Automated CNC aluminum shape-molding die press',
-      spec: 'ALUMINUM DIE TOOLING · OEM INSERTS',
-      title: 'Custom Shape-Molded Protective Packaging',
-      desc: 'Bespoke shock-absorbing appliance end-caps, fragile-item cavities, and architectural event profiles molded to CAD tolerances.',
-      href: 'about.html#cad-explorer'
-    },
-    {
-      img: 'assets/img/images/services.webp',
-      alt: 'Stacked white EPS thermocol insulation slabs and sheets',
-      spec: 'CUSTOM THICKNESS & DENSITY GRADES',
-      title: 'High-Density EPS Blocks, Sheets & Slabs',
-      desc: 'Precision wire-cut EPS boards for under-deck roof thermal insulation, false ceilings, expansion joints, and protective void fill.',
-      href: 'services.html#divisions'
-    }
-  ];
-
-  stageBtns.forEach((btn) => {
-    const activateStage = () => {
-      const idx = parseInt(btn.getAttribute('data-stage-idx'), 10);
-      const data = verticalItems[idx];
-      if (!data) return;
-      stageBtns.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      if (stageImg) {
-        stageImg.src = data.img;
-        stageImg.alt = data.alt;
-      }
-      if (stageSpec) stageSpec.textContent = data.spec;
-      if (stageTitle) stageTitle.textContent = data.title;
-      if (stageDesc) stageDesc.textContent = data.desc;
-      if (stageLink) stageLink.setAttribute('href', data.href);
+  const deckCards = document.querySelectorAll('[data-deck-idx]');
+  if (deckCards.length) {
+    const activateDeckCard = (targetCard) => {
+      deckCards.forEach((card) => {
+        const active = card === targetCard;
+        card.classList.toggle('is-active', active);
+        card.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
     };
-    btn.addEventListener('click', activateStage);
-  });
+
+    deckCards.forEach((card, index) => {
+      card.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch' && window.matchMedia('(min-width: 992px)').matches) {
+          activateDeckCard(card);
+        }
+      });
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        activateDeckCard(card);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target.closest('a, button')) return;
+          e.preventDefault();
+          activateDeckCard(card);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = deckCards[(index + 1) % deckCards.length];
+          activateDeckCard(next);
+          next.focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = deckCards[(index - 1 + deckCards.length) % deckCards.length];
+          activateDeckCard(prev);
+          prev.focus();
+        }
+      });
+    });
+  }
 
   // Production Workflow Connected Rail
   const railNodes = document.querySelectorAll('[data-rail-step]');
@@ -717,32 +633,137 @@
     }
   };
 
+  const finderPrevBtn = document.getElementById('jip-finder-prev');
+  const finderNextBtn = document.getElementById('jip-finder-next');
+  const finderKeys = Array.from(finderChips).map((c) => c.getAttribute('data-finder-key'));
+
+  function selectFinderChip(key) {
+    const item = finderCatalog[key];
+    const targetChip = Array.from(finderChips).find((c) => c.getAttribute('data-finder-key') === key);
+    if (!item || !targetChip) return;
+
+    finderChips.forEach((c) => c.classList.remove('is-active'));
+    targetChip.classList.add('is-active');
+
+    if (finderMediaWrap) {
+      finderMediaWrap.classList.toggle('jip-finder-stage__media--cad', item.cad);
+      finderMediaWrap.setAttribute('data-lightbox-src', item.img);
+      finderMediaWrap.setAttribute('data-lightbox-title', `${item.title} (${item.outer})`);
+    }
+    if (finderImg) {
+      finderImg.src = item.img;
+      finderImg.alt = item.title;
+    }
+    if (finderBadge) finderBadge.textContent = item.badge;
+    if (finderTitle) finderTitle.textContent = item.title;
+    if (finderDesc) finderDesc.textContent = item.desc;
+    if (finderCavity) finderCavity.textContent = item.cavity;
+    if (finderOuter) finderOuter.textContent = item.outer;
+    if (finderQuoteBtn) finderQuoteBtn.setAttribute('href', item.quote);
+  }
+
   finderChips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const key = chip.getAttribute('data-finder-key');
-      const item = finderCatalog[key];
-      if (!item) return;
-
-      finderChips.forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
-
-      if (finderMediaWrap) {
-        finderMediaWrap.classList.toggle('jip-finder-stage__media--cad', item.cad);
-        finderMediaWrap.setAttribute('data-lightbox-src', item.img);
-        finderMediaWrap.setAttribute('data-lightbox-title', `${item.title} (${item.outer})`);
-      }
-      if (finderImg) {
-        finderImg.src = item.img;
-        finderImg.alt = item.title;
-      }
-      if (finderBadge) finderBadge.textContent = item.badge;
-      if (finderTitle) finderTitle.textContent = item.title;
-      if (finderDesc) finderDesc.textContent = item.desc;
-      if (finderCavity) finderCavity.textContent = item.cavity;
-      if (finderOuter) finderOuter.textContent = item.outer;
-      if (finderQuoteBtn) finderQuoteBtn.setAttribute('href', item.quote);
+      selectFinderChip(chip.getAttribute('data-finder-key'));
     });
   });
+
+  if (finderPrevBtn && finderKeys.length) {
+    finderPrevBtn.addEventListener('click', () => {
+      const activeIdx = Array.from(finderChips).findIndex((c) => c.classList.contains('is-active'));
+      const nextIdx = (activeIdx - 1 + finderKeys.length) % finderKeys.length;
+      selectFinderChip(finderKeys[nextIdx]);
+    });
+  }
+
+  if (finderNextBtn && finderKeys.length) {
+    finderNextBtn.addEventListener('click', () => {
+      const activeIdx = Array.from(finderChips).findIndex((c) => c.classList.contains('is-active'));
+      const nextIdx = (activeIdx + 1) % finderKeys.length;
+      selectFinderChip(finderKeys[nextIdx]);
+    });
+  }
+
+  /* =========================================================================
+     12. HERO SLIDER (3 FULL-BLEED SLIDES)
+  ========================================================================= */
+  const heroSlider = document.getElementById('jipHeroSlider');
+  if (heroSlider) {
+    const slides = Array.from(heroSlider.querySelectorAll('[data-hero-slide]'));
+    const dots = Array.from(heroSlider.querySelectorAll('[data-hero-dot]'));
+    const prevBtn = heroSlider.querySelector('[data-hero-prev]');
+    const nextBtn = heroSlider.querySelector('[data-hero-next]');
+    let currentSlide = 0;
+    let autoplayTimer = null;
+
+    function goToSlide(index) {
+      if (!slides.length) return;
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, idx) => {
+        const active = idx === currentSlide;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      dots.forEach((dot, idx) => {
+        const active = idx === currentSlide;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function startAutoplay() {
+      if (prefersReducedMotion || slides.length < 2) return;
+      stopAutoplay();
+      autoplayTimer = window.setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 5500);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        startAutoplay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        startAutoplay();
+      });
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-hero-dot') || '0', 10);
+        goToSlide(idx);
+        startAutoplay();
+      });
+    });
+
+    heroSlider.addEventListener('mouseenter', stopAutoplay);
+    heroSlider.addEventListener('mouseleave', startAutoplay);
+    heroSlider.addEventListener('focusin', stopAutoplay);
+    heroSlider.addEventListener('focusout', startAutoplay);
+    heroSlider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        goToSlide(currentSlide - 1);
+        startAutoplay();
+      } else if (e.key === 'ArrowRight') {
+        goToSlide(currentSlide + 1);
+        startAutoplay();
+      }
+    });
+
+    startAutoplay();
+  }
 
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, (ch) => ({

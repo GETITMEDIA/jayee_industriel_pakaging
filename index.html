@@ -85,7 +85,7 @@
                 <li><i class="fas fa-clock" aria-hidden="true"></i> Sun – Sat: 24 Hours Dispatch</li>
             </ul>
             <div class="jip-topbar__right">
-                <a href="contact.html#map-section" class="jip-mono" style="font-size: 0.74rem; color: #93C5FD;">Plant Directions</a>
+                <a href="contact.html#map-section" class="jip-topbar__dir-link">Plant Directions <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
                 <div class="jip-topbar__social" aria-label="Social media">
                     <a href="https://wa.me/919442648428" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -127,9 +127,6 @@
                 <a href="contact.html" class="jip-btn jip-btn--primary jip-btn--sm">
                     Order / Quote <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </a>
-                <button type="button" class="jip-icon-btn jip-drawer-trigger" data-drawer-open aria-label="Open plant details drawer">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
-                </button>
                 <button type="button" class="jip-icon-btn jip-mobile-toggle" data-drawer-open aria-label="Open navigation menu">
                     <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
@@ -138,42 +135,87 @@
     </header>
 
     <main>
-        <!-- Section 1: Full-Bleed Widescreen Hero Banner -->
-        <section class="jip-hero">
-            <img class="jip-hero__bg" src="assets/img/generated/full-banner-home.jpg" alt="White expanded polystyrene EPS insulated boxes and protective foam packaging on right side">
-            <div class="jip-hero__scrim" aria-hidden="true"></div>
-            <div class="jip-container jip-hero__container">
-                <div class="jip-hero__content">
-                    <span class="jip-eyebrow jip-eyebrow--dark jip-reveal">JAYPEE INDUSTRIAL PACKAGING · PUDUCHERRY</span>
-                    <h1 class="jip-hero__title jip-reveal jip-delay-1">
-                        Thermocol &amp; <span>EPS Packaging</span> Manufacturers
-                    </h1>
-                    <p class="jip-hero__desc jip-reveal jip-delay-2">
-                        Engineered EPS boxes, thermal slabs, and custom molding for safe transit.
-                    </p>
-                    <div class="jip-hero__actions jip-reveal jip-delay-3">
-                        <a href="services.html" class="jip-btn jip-btn--crimson">
-                            Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <a href="contact.html" class="jip-btn jip-btn--glass">
-                            Request Quote
-                        </a>
-                    </div>
-                    <div class="jip-hero-strip jip-reveal jip-delay-3">
-                        <div class="jip-hero-strip__item">
-                            <strong>30+ Years</strong>
-                            <span>Pipeline &amp; Thermal Legacy</span>
-                        </div>
-                        <div class="jip-hero-strip__item">
-                            <strong>10L – 120L + 1M</strong>
-                            <span>Standard Molded Chests</span>
-                        </div>
-                        <div class="jip-hero-strip__item">
-                            <strong>24/7 Dispatch</strong>
-                            <span>Tiruchitrambalam Plant</span>
+        <!-- Section 1: 3-Slide Full-Bleed Hero Slider -->
+        <section class="jip-hero" id="jipHeroSlider" aria-roledescription="carousel" aria-label="Featured EPS packaging and insulation solutions">
+            <div class="jip-hero-slides">
+                <!-- Slide 1: Custom Molded EPS & Thermocol Packaging -->
+                <article class="jip-hero-slide is-active" data-hero-slide="0" aria-hidden="false">
+                    <img class="jip-hero__bg" src="assets/img/generated/full-banner-home.jpg" alt="White expanded polystyrene EPS insulated boxes and protective foam packaging on right side">
+                    <div class="jip-hero__scrim" aria-hidden="true"></div>
+                    <div class="jip-container jip-hero__container">
+                        <div class="jip-hero__content">
+                            <h1 class="jip-hero__title">
+                                Thermocol &amp; EPS <span>Packaging Solutions</span>
+                            </h1>
+                            <div class="jip-hero__dash" aria-hidden="true"></div>
+                            <div class="jip-hero__actions">
+                                <a href="services.html" class="jip-btn jip-btn--crimson">
+                                    Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="contact.html" class="jip-btn jip-btn--glass">
+                                    Request Quote
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </article>
+
+                <!-- Slide 2: Cold-Chain Insulated Export Fish Boxes -->
+                <article class="jip-hero-slide" data-hero-slide="1" aria-hidden="true">
+                    <img class="jip-hero__bg" src="assets/img/generated/full-banner-slide2.jpg" alt="Insulated EPS seafood export fish boxes, pipe shells, and thermal slabs lined up on the right">
+                    <div class="jip-hero__scrim" aria-hidden="true"></div>
+                    <div class="jip-container jip-hero__container">
+                        <div class="jip-hero__content">
+                            <h2 class="jip-hero__title">
+                                Insulated Cold-Chain <span>Export Fish Boxes</span>
+                            </h2>
+                            <div class="jip-hero__dash" aria-hidden="true"></div>
+                            <div class="jip-hero__actions">
+                                <a href="services.html#catalog" class="jip-btn jip-btn--crimson">
+                                    View Box Sizes <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="contact.html" class="jip-btn jip-btn--glass">
+                                    Request Quote
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Slide 3: HVAC Pipe & Thermal Insulation Systems -->
+                <article class="jip-hero-slide" data-hero-slide="2" aria-hidden="true">
+                    <img class="jip-hero__bg" src="assets/img/generated/full-banner-slide3.jpg" alt="Pre-molded EPS HVAC pipe insulation shells and industrial thermal boards">
+                    <div class="jip-hero__scrim" aria-hidden="true"></div>
+                    <div class="jip-container jip-hero__container">
+                        <div class="jip-hero__content">
+                            <h2 class="jip-hero__title">
+                                HVAC Pipe &amp; Thermal <span>Insulation Systems</span>
+                            </h2>
+                            <div class="jip-hero__dash" aria-hidden="true"></div>
+                            <div class="jip-hero__actions">
+                                <a href="services.html#divisions" class="jip-btn jip-btn--crimson">
+                                    Explore Insulation <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="about.html#cad-explorer" class="jip-btn jip-btn--glass">
+                                    Custom Tooling
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <button class="jip-hero-nav jip-hero-nav--prev" type="button" data-hero-prev aria-label="Previous slide">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="jip-hero-nav jip-hero-nav--next" type="button" data-hero-next aria-label="Next slide">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+
+            <div class="jip-hero-dots" role="tablist" aria-label="Hero slide pagination">
+                <button class="jip-hero-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Slide 1: Thermocol and EPS Packaging Solutions" data-hero-dot="0"></button>
+                <button class="jip-hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Insulated Cold-Chain Export Fish Boxes" data-hero-dot="1"></button>
+                <button class="jip-hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3: HVAC Pipe and Thermal Insulation Systems" data-hero-dot="2"></button>
             </div>
         </section>
 
@@ -199,417 +241,772 @@
             </div>
         </div>
 
-        <!-- Section 3: Asymmetric Editorial Heritage Spread -->
-        <section class="jip-section jip-editorial-spread">
-            <div class="jip-watermark-num" aria-hidden="true">30 YRS</div>
-            <div class="jip-container jip-editorial-grid">
-                <div class="jip-about-visual jip-reveal">
-                    <div class="jip-editorial-frame jip-fiducial">
-                        <img src="assets/img/generated/about-eps-craft.jpg" alt="Stacked molded EPS thermocol boxes, thermal slabs, and custom die-cut foam corners">
+        <!-- Section 3: Heritage & Journey Showcase (Exact Visual Spec) -->
+        <section class="jip-section jip-heritage-section">
+            <div class="jip-heritage-wedge" aria-hidden="true"></div>
+            <div class="jip-container jip-heritage-grid">
+                <!-- Left Column: Timeline, Capabilities & CTAs -->
+                <div class="jip-heritage-content jip-reveal">
+                    <span class="jip-heritage-pill">
+                        <i class="fas fa-industry" aria-hidden="true"></i>
+                        <span>OUR HERITAGE &amp; JOURNEY</span>
+                    </span>
+
+                    <h2 class="jip-heritage-title">
+                        From Pondy Insulation (2007)<br>to <span>Automated Export</span> Packaging.
+                    </h2>
+
+                    <p class="jip-heritage-desc">
+                        Backed by 30 years of expertise in industrial pipeline insulation, we evolved from Pondy Insulation in 2007 to a fully automated EPS manufacturing unit under <strong>Jaypee Industrial Packaging</strong> in July 2021.
+                    </p>
+
+                    <!-- 3-Step Interlocking Chevron Ribbon -->
+                    <div class="jip-chevron-track" role="list" aria-label="Company heritage milestones">
+                        <div class="jip-chevron-step jip-chevron-step--first" role="listitem">
+                            <i class="fas fa-industry" aria-hidden="true"></i>
+                            <div>
+                                <strong>2007</strong>
+                                <span>Pondy Insulation Established</span>
+                            </div>
+                        </div>
+
+                        <div class="jip-chevron-step jip-chevron-step--mid" role="listitem">
+                            <i class="fas fa-cog" aria-hidden="true"></i>
+                            <div>
+                                <strong>2021</strong>
+                                <span>Jaypee Industrial Packaging Unit</span>
+                            </div>
+                        </div>
+
+                        <div class="jip-chevron-step jip-chevron-step--dark" role="listitem">
+                            <i class="fas fa-industry" aria-hidden="true"></i>
+                            <div>
+                                <strong>Today</strong>
+                                <span>Automated Production &amp; Export Supply</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="jip-heritage-capsule">
-                        <div class="jip-heritage-capsule__item">
-                            <small>30+ YRS LEGACY</small>
-                            <strong>Pipeline Insulation</strong>
+
+                    <!-- 4-Column Capability Icons Row -->
+                    <div class="jip-heritage-caps">
+                        <div class="jip-heritage-cap">
+                            <i class="fas fa-layer-group is-orange" aria-hidden="true"></i>
+                            <strong>Automated<br>Molding</strong>
                         </div>
-                        <div class="jip-heritage-capsule__item">
-                            <small>EST. 2007</small>
-                            <strong>Pondy Insulation</strong>
+                        <div class="jip-heritage-cap">
+                            <i class="fas fa-cube is-navy" aria-hidden="true"></i>
+                            <strong>Custom Molds<br>(10L – 120L)</strong>
                         </div>
-                        <div class="jip-heritage-capsule__item">
-                            <small>JULY 2021</small>
-                            <strong>Automated Unit</strong>
+                        <div class="jip-heritage-cap">
+                            <i class="fas fa-shield-alt is-orange" aria-hidden="true"></i>
+                            <strong>Consistent<br>Quality</strong>
                         </div>
+                        <div class="jip-heritage-cap">
+                            <i class="fas fa-recycle is-navy" aria-hidden="true"></i>
+                            <strong>Zero-Waste<br>Recycling</strong>
+                        </div>
+                    </div>
+
+                    <!-- Dual Action Buttons -->
+                    <div class="jip-heritage-actions">
+                        <a href="about.html" class="jip-btn jip-btn--orange">
+                            Explore Our Journey <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="services.html" class="jip-btn jip-btn--navy-outline">
+                            View Our Capabilities
+                        </a>
                     </div>
                 </div>
 
-                <div class="jip-reveal jip-delay-1">
-                    <span class="jip-eyebrow">OUR HERITAGE &amp; CAPABILITY</span>
-                    <h2 class="jip-section-title">From Pondy Insulation (2007) to Automated Export Packaging.</h2>
-                    <p>
-                        Backed by 30 years of expertise in hot and cold industrial pipeline insulation, we established Pondy Insulation in 2007 to manufacture EPS pipe sections and thermal slabs. To meet rapid export and cold-chain demand, we commissioned our specialized <strong>Jaypee Industrial Packaging</strong> automated unit in July 2021.
-                    </p>
-
-                    <div class="jip-spec-tiles">
-                        <div class="jip-spec-tile">
-                            <strong>Automated Molding</strong>
-                            <span>Uniform bead fusion &amp; tight lid seals</span>
-                        </div>
-                        <div class="jip-spec-tile">
-                            <strong>9 Stock Molds + Custom</strong>
-                            <span>10L to 120L &amp; 1 Meter Fish Box</span>
-                        </div>
-                        <div class="jip-spec-tile">
-                            <strong>High R-Value Retention</strong>
-                            <span>Consistent cold-chain thermal protection</span>
-                        </div>
-                        <div class="jip-spec-tile">
-                            <strong>Zero-Waste Recovery</strong>
-                            <span>Closed-loop EPS waste recycling unit</span>
+                <!-- Right Column: 30+ Laurel Crest + Skewed Collage + Inset -->
+                <div class="jip-heritage-visual jip-reveal jip-delay-1">
+                    <div class="jip-laurel-badge" aria-label="30+ Years Expertise">
+                        <svg class="jip-laurel-svg" viewBox="0 0 130 96" aria-hidden="true">
+                            <!-- Left Orange Laurel Leaves -->
+                            <g fill="#F97316">
+                                <ellipse cx="26" cy="78" rx="6" ry="3.2" transform="rotate(35 26 78)"/>
+                                <ellipse cx="18" cy="67" rx="6.5" ry="3.2" transform="rotate(20 18 67)"/>
+                                <ellipse cx="14" cy="54" rx="6.5" ry="3.2" transform="rotate(5 14 54)"/>
+                                <ellipse cx="15" cy="40" rx="6.5" ry="3.2" transform="rotate(-12 15 40)"/>
+                                <ellipse cx="20" cy="27" rx="6.2" ry="3.1" transform="rotate(-28 20 27)"/>
+                                <ellipse cx="30" cy="16" rx="5.8" ry="2.9" transform="rotate(-44 30 16)"/>
+                                <!-- Right Orange Laurel Leaves -->
+                                <ellipse cx="104" cy="78" rx="6" ry="3.2" transform="rotate(-35 104 78)"/>
+                                <ellipse cx="112" cy="67" rx="6.5" ry="3.2" transform="rotate(-20 112 67)"/>
+                                <ellipse cx="116" cy="54" rx="6.5" ry="3.2" transform="rotate(-5 116 54)"/>
+                                <ellipse cx="115" cy="40" rx="6.5" ry="3.2" transform="rotate(12 115 40)"/>
+                                <ellipse cx="110" cy="27" rx="6.2" ry="3.1" transform="rotate(28 110 27)"/>
+                                <ellipse cx="100" cy="16" rx="5.8" ry="2.9" transform="rotate(44 100 16)"/>
+                            </g>
+                        </svg>
+                        <div class="jip-laurel-text">
+                            <strong>30+</strong>
+                            <span>YEARS</span>
+                            <small>EXPERTISE</small>
                         </div>
                     </div>
 
-                    <div class="jip-about-footer">
-                        <a href="about.html" class="jip-btn jip-btn--primary">
-                            Explore Heritage &amp; CAD <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <div class="jip-rating-pill">
-                            <div class="jip-rating-pill__stars" aria-label="Rated 4.7 out of 5">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                            </div>
-                            <span class="jip-rating-pill__text">4.7 / 5 Verified Client Rating</span>
-                        </div>
+                    <div class="jip-heritage-main-frame">
+                        <img src="assets/img/generated/about-eps-craft.jpg" alt="Stacked white EPS thermocol blocks and molded protective inserts">
+                    </div>
+
+                    <div class="jip-heritage-sub-frame">
+                        <img src="assets/img/generated/pipe-hvac-insulation.jpg" alt="Cylindrical EPS pipeline thermal insulation half-shells">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 4: Dark Interactive Product Vertical Stage -->
-        <section class="jip-section jip-stage-section jip-cad-grid-dark">
+        <!-- Section 4: 5-Panel Interactive Expanding Verticals Deck -->
+        <section class="jip-section jip-stage-section jip-cad-grid-dark" id="verticals-showcase">
             <div class="jip-container">
                 <div class="jip-section-head jip-reveal">
                     <div>
                         <span class="jip-eyebrow jip-eyebrow--dark">FIVE SPECIALIZED VERTICALS</span>
-                        <h2 class="jip-section-title jip-section-title--white">Interactive EPS Manufacturing Explorer</h2>
-                        <p class="jip-section-lead jip-section-lead--white">Select any division below to inspect specifications across cold-chain boxes, HVAC pipe shells, slabs, and custom aluminum tooling.</p>
+                        <h2 class="jip-section-title jip-section-title--white">EPS Packaging &amp; Thermal Architecture</h2>
+                        <p class="jip-section-lead jip-section-lead--white">Select any blade to view key dimensions and industrial applications.</p>
                     </div>
                     <a href="services.html" class="jip-btn jip-btn--glass">Full Spec Catalog <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
-                <div class="jip-stage-grid jip-reveal">
-                    <div class="jip-stage-nav" role="tablist" aria-label="EPS Manufacturing Divisions">
-                        <button type="button" class="jip-stage-btn is-active" data-stage-idx="0" role="tab">
-                            <span class="jip-stage-btn__left">
-                                <span class="jip-stage-btn__num">01</span>
-                                <span>
-                                    <span class="jip-stage-btn__title">Seafood &amp; Export Cold-Chain Boxes</span>
-                                    <span class="jip-stage-btn__tag">1 Meter Fish Box · 52L – 120L Chests</span>
-                                </span>
-                            </span>
-                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                        </button>
+                <div class="jip-deck jip-reveal" role="tablist" aria-label="EPS Manufacturing Verticals">
+                    <!-- Blade 01 -->
+                    <article class="jip-deck-card is-active" data-deck-idx="0" tabindex="0" role="tab" aria-selected="true">
+                        <div class="jip-deck-card__media">
+                            <img class="jip-deck-card__img" src="assets/img/generated/cold-chain-seafood.jpg" alt="1 Meter EPS insulated fish and seafood export box">
+                            <span class="jip-deck-card__tag-float">01 · Cold-Chain Export</span>
+                        </div>
+                        <div class="jip-deck-card__spine">
+                            <span class="jip-deck-card__num">01</span>
+                            <span class="jip-deck-card__vtitle">Seafood Export Boxes</span>
+                            <span class="jip-deck-card__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="jip-deck-card__body">
+                            <div class="jip-deck-card__info">
+                                <h3 class="jip-deck-card__title">Seafood &amp; Export Cold-Chain Boxes</h3>
+                                <p class="jip-deck-card__line">1 Meter Fish Box &amp; 52L–120L Chests · Up to 1040 × 380 × 305 mm · Reinforced EPS</p>
+                            </div>
+                            <a href="services.html#catalog" class="jip-btn jip-btn--crimson jip-btn--sm">View Specs <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
 
-                        <button type="button" class="jip-stage-btn" data-stage-idx="1" role="tab">
-                            <span class="jip-stage-btn__left">
-                                <span class="jip-stage-btn__num">02</span>
-                                <span>
-                                    <span class="jip-stage-btn__title">Pharma, Dairy &amp; Compact Boxes</span>
-                                    <span class="jip-stage-btn__tag">10L · 20L · 28L · 32L Heavy-Wall</span>
-                                </span>
-                            </span>
-                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                        </button>
+                    <!-- Blade 02 -->
+                    <article class="jip-deck-card" data-deck-idx="1" tabindex="0" role="tab" aria-selected="false">
+                        <div class="jip-deck-card__media">
+                            <img class="jip-deck-card__img" src="assets/img/images/32.webp" alt="Compact pharmaceutical and dairy EPS insulated container">
+                            <span class="jip-deck-card__tag-float">02 · Compact Enclosures</span>
+                        </div>
+                        <div class="jip-deck-card__spine">
+                            <span class="jip-deck-card__num">02</span>
+                            <span class="jip-deck-card__vtitle">Pharma &amp; Compact</span>
+                            <span class="jip-deck-card__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="jip-deck-card__body">
+                            <div class="jip-deck-card__info">
+                                <h3 class="jip-deck-card__title">Pharma, Dairy &amp; Compact Boxes</h3>
+                                <p class="jip-deck-card__line">10L, 20L, 28L &amp; 32L Heavy-Wall · Tight Interlocking Lid · Vaccine &amp; Cold Express</p>
+                            </div>
+                            <a href="services.html#catalog" class="jip-btn jip-btn--crimson jip-btn--sm">View Specs <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
 
-                        <button type="button" class="jip-stage-btn" data-stage-idx="2" role="tab">
-                            <span class="jip-stage-btn__left">
-                                <span class="jip-stage-btn__num">03</span>
-                                <span>
-                                    <span class="jip-stage-btn__title">HVAC &amp; Pipeline Insulation Shells</span>
-                                    <span class="jip-stage-btn__tag">Pondy Insulation Division · Since 2007</span>
-                                </span>
-                            </span>
-                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                        </button>
+                    <!-- Blade 03 -->
+                    <article class="jip-deck-card" data-deck-idx="2" tabindex="0" role="tab" aria-selected="false">
+                        <div class="jip-deck-card__media">
+                            <img class="jip-deck-card__img" src="assets/img/generated/pipe-hvac-insulation.jpg" alt="EPS cylindrical pipe insulation half-shells and thermal wall slabs">
+                            <span class="jip-deck-card__tag-float">03 · Pondy Insulation Line</span>
+                        </div>
+                        <div class="jip-deck-card__spine">
+                            <span class="jip-deck-card__num">03</span>
+                            <span class="jip-deck-card__vtitle">HVAC Pipe Shells</span>
+                            <span class="jip-deck-card__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="jip-deck-card__body">
+                            <div class="jip-deck-card__info">
+                                <h3 class="jip-deck-card__title">HVAC &amp; Pipeline Insulation Shells</h3>
+                                <p class="jip-deck-card__line">Cylindrical Half-Shells · Chilled &amp; Hot Piping · Pondy Insulation Since 2007</p>
+                            </div>
+                            <a href="services.html#divisions" class="jip-btn jip-btn--crimson jip-btn--sm">View Specs <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
 
-                        <button type="button" class="jip-stage-btn" data-stage-idx="3" role="tab">
-                            <span class="jip-stage-btn__left">
-                                <span class="jip-stage-btn__num">04</span>
-                                <span>
-                                    <span class="jip-stage-btn__title">Custom Aluminum Shape Molding</span>
-                                    <span class="jip-stage-btn__tag">Appliance End-Caps · CAD Precision</span>
-                                </span>
-                            </span>
-                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                        </button>
+                    <!-- Blade 04 -->
+                    <article class="jip-deck-card" data-deck-idx="3" tabindex="0" role="tab" aria-selected="false">
+                        <div class="jip-deck-card__media">
+                            <img class="jip-deck-card__img" src="assets/img/generated/custom-molding-facility.jpg" alt="Automated CNC aluminum shape-molding die press">
+                            <span class="jip-deck-card__tag-float">04 · OEM Tooling</span>
+                        </div>
+                        <div class="jip-deck-card__spine">
+                            <span class="jip-deck-card__num">04</span>
+                            <span class="jip-deck-card__vtitle">Custom Die Molding</span>
+                            <span class="jip-deck-card__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="jip-deck-card__body">
+                            <div class="jip-deck-card__info">
+                                <h3 class="jip-deck-card__title">Custom Aluminum Shape Molding</h3>
+                                <p class="jip-deck-card__line">CNC Aluminum Dies · Custom CAD Cavities · Appliance &amp; Fragile End-Caps</p>
+                            </div>
+                            <a href="about.html#cad-explorer" class="jip-btn jip-btn--crimson jip-btn--sm">CAD Tooling <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
 
-                        <button type="button" class="jip-stage-btn" data-stage-idx="4" role="tab">
-                            <span class="jip-stage-btn__left">
-                                <span class="jip-stage-btn__num">05</span>
-                                <span>
-                                    <span class="jip-stage-btn__title">High-Density EPS Blocks &amp; Slabs</span>
-                                    <span class="jip-stage-btn__tag">Roof Thermal Boards · Void Fill</span>
-                                </span>
+                    <!-- Blade 05 -->
+                    <article class="jip-deck-card" data-deck-idx="4" tabindex="0" role="tab" aria-selected="false">
+                        <div class="jip-deck-card__media">
+                            <img class="jip-deck-card__img" src="assets/img/images/services.webp" alt="Stacked white EPS thermocol insulation slabs and sheets">
+                            <span class="jip-deck-card__tag-float">05 · Thermal Boards</span>
+                        </div>
+                        <div class="jip-deck-card__spine">
+                            <span class="jip-deck-card__num">05</span>
+                            <span class="jip-deck-card__vtitle">EPS Slabs &amp; Blocks</span>
+                            <span class="jip-deck-card__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+                        </div>
+                        <div class="jip-deck-card__body">
+                            <div class="jip-deck-card__info">
+                                <h3 class="jip-deck-card__title">High-Density EPS Blocks &amp; Slabs</h3>
+                                <p class="jip-deck-card__line">20 mm – 100+ mm Hot-Wire Cut · Custom Density · Under-Deck Roof &amp; Void Fill</p>
+                            </div>
+                            <a href="services.html#divisions" class="jip-btn jip-btn--crimson jip-btn--sm">View Specs <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Manufacturing Strength & Factory Showcase -->
+        <section class="jip-section jip-strength-section">
+            <div class="jip-strength-wedge" aria-hidden="true"></div>
+            <div class="jip-container jip-strength-grid">
+                <!-- Left Skewed White-Bordered 3-Image Collage -->
+                <div class="jip-strength-collage jip-reveal">
+                    <div class="jip-collage-frame jip-collage-frame--main">
+                        <img src="assets/img/images/factoryy.jpg" alt="Automated EPS molding machinery at Jaypee Industrial Packaging">
+                    </div>
+                    <div class="jip-collage-subgrid">
+                        <div class="jip-collage-frame jip-collage-frame--sub">
+                            <img src="assets/img/images/services.webp" alt="High-density EPS thermocol insulation slabs and blocks">
+                        </div>
+                        <div class="jip-collage-frame jip-collage-frame--sub">
+                            <img src="assets/img/generated/about-eps-craft.jpg" alt="Stacked molded expanded polystyrene packaging boxes">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content Column -->
+                <div class="jip-strength-content jip-reveal jip-delay-1">
+                    <span class="jip-strength-pill">
+                        <i class="fas fa-industry" aria-hidden="true"></i>
+                        <span>OUR MANUFACTURING STRENGTH</span>
+                    </span>
+
+                    <h2 class="jip-strength-title">
+                        Precision <span>EPS</span> Manufacturing<br>for Industrial Requirements
+                    </h2>
+
+                    <p class="jip-strength-desc">
+                        High-quality EPS products with controlled density, consistent sizing, and reliable supply for packaging, construction, and industrial applications.
+                    </p>
+
+                    <div class="jip-strength-cards">
+                        <div class="jip-strength-card">
+                            <i class="fas fa-layer-group is-orange" aria-hidden="true"></i>
+                            <strong>Controlled<br>EPS Density</strong>
+                        </div>
+                        <div class="jip-strength-card">
+                            <i class="fas fa-cube is-navy" aria-hidden="true"></i>
+                            <strong>Large Volume<br>Capacity</strong>
+                        </div>
+                        <div class="jip-strength-card">
+                            <i class="fas fa-shipping-fast is-orange" aria-hidden="true"></i>
+                            <strong>On-Time<br>Supply</strong>
+                        </div>
+                        <div class="jip-strength-card">
+                            <i class="fas fa-shield-alt is-navy" aria-hidden="true"></i>
+                            <strong>Trusted<br>Industrial Partner</strong>
+                        </div>
+                    </div>
+
+                    <div class="jip-strength-banner">
+                        <div class="jip-strength-stat">
+                            <strong><span class="jip-counter" data-target="10000">10000</span>+</strong>
+                            <span>Product Deliveries</span>
+                        </div>
+                        <div class="jip-strength-stat">
+                            <strong class="is-orange">95%</strong>
+                            <span>On-Time Dispatch</span>
+                        </div>
+                        <div class="jip-strength-stat">
+                            <strong>90%</strong>
+                            <span>Repeat Partners</span>
+                        </div>
+                    </div>
+
+                    <div class="jip-strength-actions">
+                        <a href="contact.html" class="jip-btn jip-btn--orange">
+                            Request a Factory Visit <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="contact.html" class="jip-btn jip-btn--navy-outline">
+                            Get a Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Our Process — 4 Steps Workflow Cards (Exact Visual Spec) -->
+        <section class="jip-section jip-process-section">
+            <div class="jip-container">
+                <div class="jip-process-head jip-reveal">
+                    <span class="jip-process-pill">
+                        <i class="fas fa-cog" aria-hidden="true"></i>
+                        <span>OUR PROCESS</span>
+                    </span>
+                    <h2 class="jip-process-title">
+                        From Inquiry to Factory Dispatch in
+                        <span class="jip-process-steps-accent">
+                            4 Steps
+                            <svg class="jip-process-underline" viewBox="0 0 160 12" fill="none" aria-hidden="true">
+                                <path d="M3 9C46 2 114 2 157 8" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h2>
+                    <p class="jip-process-lead">A simple, transparent workflow for your standard or custom EPS orders.</p>
+                </div>
+
+                <div class="jip-process-grid jip-reveal">
+                    <!-- Step 01 (Default Active Dark Card) -->
+                    <button type="button" class="jip-rail-node jip-process-card is-active" data-rail-step="1">
+                        <div class="jip-process-card__head">
+                            <span class="jip-process-icon jip-process-icon--quote" aria-hidden="true">
+                                <i class="far fa-file-alt"></i>
+                                <span class="jip-process-icon__tag">“”</span>
                             </span>
+                            <span class="jip-process-step-pill">STEP 01</span>
+                        </div>
+                        <h3 class="jip-process-card__title">Request a Quote</h3>
+                        <span class="jip-process-card__dash" aria-hidden="true"></span>
+                        <p class="jip-process-card__desc">Share required box volume (10L – 120L), slab thickness, or custom CAD sample specs.</p>
+                        <svg class="jip-process-wave" viewBox="0 0 280 42" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 42 C110 38 205 24 280 0 L280 42 Z"/>
+                        </svg>
+                    </button>
+
+                    <span class="jip-process-connector" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+
+                    <!-- Step 02 -->
+                    <button type="button" class="jip-rail-node jip-process-card" data-rail-step="2">
+                        <div class="jip-process-card__head">
+                            <span class="jip-process-icon" aria-hidden="true">
+                                <i class="fas fa-headset"></i>
+                            </span>
+                            <span class="jip-process-step-pill">STEP 02</span>
+                        </div>
+                        <h3 class="jip-process-card__title">Technical Callback</h3>
+                        <span class="jip-process-card__dash" aria-hidden="true"></span>
+                        <p class="jip-process-card__desc">Our Puducherry plant desk confirms EPS density grade, unit pricing, and lead time promptly.</p>
+                        <svg class="jip-process-wave" viewBox="0 0 280 42" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 42 C110 38 205 24 280 0 L280 42 Z"/>
+                        </svg>
+                    </button>
+
+                    <span class="jip-process-connector" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+
+                    <!-- Step 03 -->
+                    <button type="button" class="jip-rail-node jip-process-card" data-rail-step="3">
+                        <div class="jip-process-card__head">
+                            <span class="jip-process-icon" aria-hidden="true">
+                                <i class="fas fa-layer-group"></i>
+                            </span>
+                            <span class="jip-process-step-pill">STEP 03</span>
+                        </div>
+                        <h3 class="jip-process-card__title">Precision Molding</h3>
+                        <span class="jip-process-card__dash" aria-hidden="true"></span>
+                        <p class="jip-process-card__desc">Automated steam molding and wire cutting ensure tight lid seals and uniform wall strength.</p>
+                        <svg class="jip-process-wave" viewBox="0 0 280 42" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 42 C110 38 205 24 280 0 L280 42 Z"/>
+                        </svg>
+                    </button>
+
+                    <span class="jip-process-connector" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+
+                    <!-- Step 04 -->
+                    <button type="button" class="jip-rail-node jip-process-card" data-rail-step="4">
+                        <div class="jip-process-card__head">
+                            <span class="jip-process-icon" aria-hidden="true">
+                                <i class="fas fa-shipping-fast"></i>
+                            </span>
+                            <span class="jip-process-step-pill">STEP 04</span>
+                        </div>
+                        <h3 class="jip-process-card__title">Scheduled Dispatch</h3>
+                        <span class="jip-process-card__dash" aria-hidden="true"></span>
+                        <p class="jip-process-card__desc">24/7 loading and reliable commercial fleet delivery across Puducherry, Tamil Nadu &amp; other ports.</p>
+                        <svg class="jip-process-wave" viewBox="0 0 280 42" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0 42 C110 38 205 24 280 0 L280 42 Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Architectural Box Size Finder & CAD Spec Studio -->
+        <section class="jip-section jip-studio-section">
+            <div class="jip-container">
+                <div class="jip-section-head jip-reveal">
+                    <div>
+                        <span class="jip-strength-pill">
+                            <i class="fas fa-drafting-compass" style="color: #F97316;" aria-hidden="true"></i>
+                            <span>INTERACTIVE SPEC STUDIO</span>
+                        </span>
+                        <h2 class="jip-strength-title" style="margin-bottom: 8px;">
+                            Instant Box Size Finder &amp; <span>CAD Blueprints</span>
+                        </h2>
+                        <p class="jip-section-lead" style="margin-bottom: 0;">Choose any container capacity or CAD drawing below to inspect live dimensions and full product imagery.</p>
+                    </div>
+                    <a href="services.html#spec-matrix" class="jip-btn jip-btn--navy-outline">Compare All 9 Sizes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <!-- Elevated Top Showcase Card (Left Clean Photo + Right Precision Specs) -->
+                <div class="jip-gallery-hero jip-reveal">
+                    <div class="jip-gallery-stage" id="jip-finder-media-wrap" data-lightbox-src="assets/img/images/fish box.webp" data-lightbox-title="1 Meter Seafood &amp; Export Fish Box (1040 × 380 × 305 mm)">
+                        <span class="jip-gallery-scale-note"><i class="fas fa-ruler-combined" aria-hidden="true"></i> SPECIMEN VIEW</span>
+                        <span class="jip-gallery-expand"><i class="fas fa-expand-alt" aria-hidden="true"></i> Zoom</span>
+
+                        <button type="button" class="jip-gallery-arrow jip-gallery-arrow--prev" id="jip-finder-prev" aria-label="Previous size or CAD blueprint" onclick="event.stopPropagation()">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <img id="jip-finder-img" src="assets/img/images/fish box.webp" alt="1 Meter Seafood & Export Fish Box">
+                        <button type="button" class="jip-gallery-arrow jip-gallery-arrow--next" id="jip-finder-next" aria-label="Next size or CAD blueprint" onclick="event.stopPropagation()">
                             <i class="fas fa-chevron-right" aria-hidden="true"></i>
                         </button>
                     </div>
 
-                    <div class="jip-stage-viewport jip-fiducial">
-                        <img id="jip-stage-img" class="jip-stage-viewport__img" src="assets/img/generated/cold-chain-seafood.jpg" alt="1 Meter EPS insulated fish and seafood export box">
-                        <div class="jip-stage-viewport__scrim" aria-hidden="true"></div>
-                        <div class="jip-stage-viewport__overlay">
-                            <span id="jip-stage-spec" class="jip-stage-viewport__spec">1 METER FISH BOX · 52L – 120L</span>
-                            <h3 id="jip-stage-title">Heavy-Duty Seafood &amp; Cold-Chain Export Boxes</h3>
-                            <p id="jip-stage-desc">Reinforced ribbed sidewalls and deep interlocking lids (up to 1040 × 380 × 305 mm outer) engineered to preserve perishables over extended transit.</p>
-                            <a id="jip-stage-link" href="services.html#catalog" class="jip-btn jip-btn--crimson jip-btn--sm">
-                                View Specifications <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    <div class="jip-gallery-info">
+                        <span class="jip-finder-badge" id="jip-finder-badge">EXPORT FLAGSHIP · ~25–27.5 MM WALL</span>
+                        <h3 class="jip-finder-title" id="jip-finder-title">1 Meter Seafood &amp; Export Fish Box</h3>
+                        <p class="jip-finder-desc" id="jip-finder-desc">Long-span insulated container engineered for marine export and fresh catch cold-chain shipments.</p>
+
+                        <div class="jip-gallery-dims">
+                            <div class="jip-gallery-dim">
+                                <span><i class="fas fa-compress-arrows-alt" aria-hidden="true"></i> Internal Cavity</span>
+                                <strong id="jip-finder-cavity">990 × 325 × 220 mm</strong>
+                            </div>
+                            <div class="jip-gallery-dim jip-gallery-dim--orange">
+                                <span><i class="fas fa-expand-arrows-alt" aria-hidden="true"></i> Outer Dimensions</span>
+                                <strong id="jip-finder-outer">1040 × 380 × 305 mm</strong>
+                            </div>
+                        </div>
+
+                        <div class="jip-finder-actions">
+                            <a id="jip-finder-quote-btn" href="contact.html?product=1+Meter+Fish+Box" class="jip-btn jip-btn--orange">
+                                Quote This Exact Size <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="services.html#catalog" class="jip-btn jip-btn--navy-outline">
+                                Open Full Catalog
                             </a>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Section 5: Industrial Telemetry & Factory Control Panel -->
-        <section class="jip-section jip-telemetry-section jip-cad-grid">
-            <div class="jip-container jip-telemetry-grid">
-                <div class="jip-plant-bezel jip-reveal">
-                    <div class="jip-plant-bezel__bar">
-                        <span class="jip-live-dot">UNIT ACTIVE · 24/7 DISPATCH</span>
-                        <span>12.0175° N · 79.7703° E</span>
-                    </div>
-                    <img src="assets/img/images/factoryy.jpg" alt="Automated expanded polystyrene manufacturing line at Jaypee Industrial Packaging">
-                    <div class="jip-plant-caption" style="background: transparent; border-top: 0; padding: 14px 10px 6px;">
-                        <div>
-                            <strong>Automated Indian Molding Unit</strong>
-                            <span>Tiruchitrambalam, Puducherry · Commissioned July 2021</span>
-                        </div>
-                        <a href="about.html" class="jip-btn jip-btn--glass jip-btn--sm">Plant Tour</a>
-                    </div>
-                </div>
-
-                <div class="jip-reveal jip-delay-1">
-                    <span class="jip-eyebrow">WHY PARTNER WITH JAYPEE</span>
-                    <h2 class="jip-section-title">Controlled EPS Density, Volume Capacity &amp; Reliable Supply.</h2>
-                    <p>
-                        Direct factory manufacturing eliminates middlemen—delivering consistent dimensional accuracy, rapid bulk turnarounds, and dependable protection across export cold-chain, pharma, construction, and industrial lines.
-                    </p>
-
-                    <div class="jip-rings-row">
-                        <div class="jip-ring-card">
-                            <div class="jip-ring-wrap">
-                                <svg class="jip-ring-svg" viewBox="0 0 68 68" aria-hidden="true">
-                                    <circle class="jip-ring-track" cx="34" cy="34" r="28"></circle>
-                                    <circle class="jip-ring-arc" cx="34" cy="34" r="28" style="--ring-offset: 8.8;"></circle>
-                                </svg>
-                                <span class="jip-ring-val">95%</span>
-                            </div>
-                            <div>
-                                <strong style="display: block; font-size: 0.96rem; color: var(--jip-ink);">On-Time Delivery</strong>
-                                <span style="font-size: 0.8rem; color: var(--jip-slate);">Bulk &amp; scheduled fleet dispatch</span>
-                            </div>
-                        </div>
-
-                        <div class="jip-ring-card">
-                            <div class="jip-ring-wrap">
-                                <svg class="jip-ring-svg" viewBox="0 0 68 68" aria-hidden="true">
-                                    <circle class="jip-ring-track" cx="34" cy="34" r="28"></circle>
-                                    <circle class="jip-ring-arc jip-ring-arc--crimson" cx="34" cy="34" r="28" style="--ring-offset: 17.6;"></circle>
-                                </svg>
-                                <span class="jip-ring-val">90%</span>
-                            </div>
-                            <div>
-                                <strong style="display: block; font-size: 0.96rem; color: var(--jip-ink);">Happy Customers</strong>
-                                <span style="font-size: 0.8rem; color: var(--jip-slate);">Repeat B2B industrial partners</span>
-                            </div>
+                <!-- Clean Typography-Only Selector Dock (Zero Mini Images) -->
+                <div class="jip-selector-dock jip-reveal">
+                    <div class="jip-selector-row" role="group" aria-label="Select cold-chain box size">
+                        <span class="jip-selector-label">BOX CAPACITIES</span>
+                        <div class="jip-selector-pills">
+                            <button type="button" class="jip-finder-chip jip-size-pill is-active" data-finder-key="1m">
+                                <strong>1M Fish Box</strong>
+                                <small>1040 × 380</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="120l">
+                                <strong>120L</strong>
+                                <small>740 × 480</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="60l">
+                                <strong>60L</strong>
+                                <small>655 × 460</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="57l">
+                                <strong>57L</strong>
+                                <small>640 × 495</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="52l">
+                                <strong>52L</strong>
+                                <small>620 × 470</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="32l">
+                                <strong>32L</strong>
+                                <small>580 × 370</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="28l">
+                                <strong>28L</strong>
+                                <small>520 × 375</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="20l">
+                                <strong>20L</strong>
+                                <small>370 × 330</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill" data-finder-key="10l">
+                                <strong>10L</strong>
+                                <small>330 × 255</small>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="jip-spec-tiles" style="margin-top: 0; margin-bottom: 24px;">
-                        <div class="jip-spec-tile">
-                            <strong style="font-size: 1.45rem; font-family: var(--jip-font-display); color: var(--jip-cobalt);"><span class="jip-counter" data-target="10000">10000</span>+</strong>
-                            <span>Product Deliveries Completed</span>
-                        </div>
-                        <div class="jip-spec-tile">
-                            <strong style="font-size: 1.45rem; font-family: var(--jip-font-display); color: var(--jip-cobalt);"><span class="jip-counter" data-target="6500">6500</span>+</strong>
-                            <span>Protected Industrial Consignments</span>
+                    <div class="jip-selector-row jip-selector-row--cad" role="group" aria-label="Select CAD engineering blueprint">
+                        <span class="jip-selector-label">CAD BLUEPRINTS</span>
+                        <div class="jip-selector-pills">
+                            <button type="button" class="jip-finder-chip jip-size-pill jip-size-pill--cad" data-finder-key="cad-medi">
+                                <i class="fas fa-drafting-compass" aria-hidden="true"></i>
+                                <strong>Medicine CAD</strong>
+                                <small>585 × 385</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill jip-size-pill--cad" data-finder-key="cad-15l">
+                                <i class="fas fa-drafting-compass" aria-hidden="true"></i>
+                                <strong>15L Tooling CAD</strong>
+                                <small>450 × 350</small>
+                            </button>
+                            <button type="button" class="jip-finder-chip jip-size-pill jip-size-pill--cad" data-finder-key="cad-3l">
+                                <i class="fas fa-drafting-compass" aria-hidden="true"></i>
+                                <strong>3L Compact CAD</strong>
+                                <small>235 × 200</small>
+                            </button>
                         </div>
                     </div>
-
-                    <a href="contact.html" class="jip-btn jip-btn--primary">
-                        Schedule a Factory Callback <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- Section 6: Interactive Connected Production Workflow Rail -->
-        <section class="jip-section jip-section--ice">
+        <!-- Section 8: Auto-Playing Google-Style Client Reviews Track -->
+        <section class="jip-section jip-greviews-section" id="testimonials">
             <div class="jip-container">
-                <div class="jip-section-head jip-reveal">
-                    <div>
-                        <span class="jip-eyebrow">INTERACTIVE WORKFLOW</span>
-                        <h2 class="jip-section-title">From Inquiry to Factory Dispatch in 4 Steps</h2>
-                    </div>
-                    <p class="jip-section-lead" style="margin-bottom: 0;">Select or hover any stage below to trace how your standard or custom EPS order moves through our plant.</p>
-                </div>
-
-                <div class="jip-rail-wrap jip-reveal">
-                    <div class="jip-rail-line" aria-hidden="true">
-                        <div class="jip-rail-line__fill" id="jip-rail-fill"></div>
-                    </div>
-                    <div class="jip-rail-grid">
-                        <button type="button" class="jip-rail-node is-active" data-rail-step="1">
-                            <div class="jip-rail-node__head">
-                                <i class="fas fa-ruler-combined" style="font-size: 1.15rem; color: #60A5FA;" aria-hidden="true"></i>
-                                <span class="jip-rail-node__badge">STEP 01</span>
-                            </div>
-                            <h3>Request a Quote</h3>
-                            <p>Share required box volume (10L–120L), slab thickness, or custom CAD sample specs.</p>
-                        </button>
-
-                        <button type="button" class="jip-rail-node" data-rail-step="2">
-                            <div class="jip-rail-node__head">
-                                <i class="fas fa-phone-volume" style="font-size: 1.15rem; color: var(--jip-cobalt);" aria-hidden="true"></i>
-                                <span class="jip-rail-node__badge">STEP 02</span>
-                            </div>
-                            <h3>Technical Callback</h3>
-                            <p>Our Puducherry plant desk confirms EPS density grade, unit pricing, and lead time promptly.</p>
-                        </button>
-
-                        <button type="button" class="jip-rail-node" data-rail-step="3">
-                            <div class="jip-rail-node__head">
-                                <i class="fas fa-industry" style="font-size: 1.15rem; color: var(--jip-cobalt);" aria-hidden="true"></i>
-                                <span class="jip-rail-node__badge">STEP 03</span>
-                            </div>
-                            <h3>Precision Molding</h3>
-                            <p>Automated steam molding and wire cutting ensure tight lid seals and uniform wall strength.</p>
-                        </button>
-
-                        <button type="button" class="jip-rail-node" data-rail-step="4">
-                            <div class="jip-rail-node__head">
-                                <i class="fas fa-truck-loading" style="font-size: 1.15rem; color: var(--jip-cobalt);" aria-hidden="true"></i>
-                                <span class="jip-rail-node__badge">STEP 04</span>
-                            </div>
-                            <h3>Scheduled Dispatch</h3>
-                            <p>24/7 loading and reliable commercial fleet delivery across Puducherry, Tamil Nadu &amp; ports.</p>
-                        </button>
-                    </div>
+                <div class="jip-greviews-head jip-reveal">
+                    <span class="jip-process-pill">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <span>TRUSTED ACROSS SECTORS</span>
+                    </span>
+                    <h2 class="jip-strength-title" style="margin-bottom: 8px;">
+                        What Our <span>Clients Say</span>
+                    </h2>
+                    <p class="jip-process-lead">Real experiences from our valued packaging &amp; thermal insulation customers.</p>
                 </div>
             </div>
-        </section>
 
-        <!-- Section 7: Interactive Box Size Finder & CAD Blueprint Studio -->
-        <section class="jip-section">
-            <div class="jip-container">
-                <div class="jip-section-head jip-reveal">
-                    <div>
-                        <span class="jip-eyebrow">INTERACTIVE SPEC STUDIO</span>
-                        <h2 class="jip-section-title">Instant Box Size Finder &amp; CAD Blueprints</h2>
-                        <p class="jip-section-lead">Tap any box capacity or CAD engineering drawing to inspect millimeter dimensions and request a pre-filled quote.</p>
-                    </div>
-                    <a href="services.html#spec-matrix" class="jip-btn jip-btn--outline">Compare All 9 Sizes</a>
-                </div>
-
-                <div class="jip-finder-shell jip-reveal">
-                    <div class="jip-finder-chips" role="group" aria-label="Select box capacity or CAD drawing">
-                        <button type="button" class="jip-finder-chip is-active" data-finder-key="1m">1M Fish Box</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="120l">120 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="60l">60 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="57l">57 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="52l">52 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="32l">32 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="28l">28 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="20l">20 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="10l">10 Liters</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="cad-medi">Medicine CAD</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="cad-15l">15L Tooling CAD</button>
-                        <button type="button" class="jip-finder-chip" data-finder-key="cad-3l">3L Compact CAD</button>
-                    </div>
-
-                    <div class="jip-finder-stage">
-                        <div class="jip-finder-stage__media jip-fiducial" id="jip-finder-media-wrap" data-lightbox-src="assets/img/images/fish box.webp" data-lightbox-title="1 Meter Seafood &amp; Export Fish Box (1040 × 380 × 305 mm)">
-                            <img id="jip-finder-img" src="assets/img/images/fish box.webp" alt="1 Meter Seafood & Export Fish Box">
-                            <span class="jip-showcase-card__zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>
-                        </div>
-
-                        <div class="jip-finder-stage__info">
-                            <span class="jip-eyebrow" id="jip-finder-badge" style="margin-bottom: 12px;">EXPORT FLAGSHIP · ~25–27.5 MM WALL</span>
-                            <h3 id="jip-finder-title" style="font-size: clamp(1.35rem, 2vw, 1.85rem); margin-bottom: 10px;">1 Meter Seafood &amp; Export Fish Box</h3>
-                            <p id="jip-finder-desc" style="margin-bottom: 0;">Long-span insulated container engineered for marine export and fresh catch cold-chain shipments.</p>
-
-                            <div class="jip-finder-specs">
-                                <div class="jip-finder-spec-box">
-                                    <span>Internal Cavity (L × W × D)</span>
-                                    <strong id="jip-finder-cavity">990 × 325 × 220 mm</strong>
+            <div class="jip-greviews-viewport jip-reveal" role="region" aria-label="Customer Google reviews carousel">
+                <div class="jip-greviews-track">
+                    <!-- Group 1 -->
+                    <div class="jip-greviews-group">
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--blue">R</span>
+                                    <div>
+                                        <strong>Reka</strong>
+                                        <span>Fragile Glassware · Verified</span>
+                                    </div>
                                 </div>
-                                <div class="jip-finder-spec-box">
-                                    <span>Outer Box (L × W × H)</span>
-                                    <strong id="jip-finder-outer">1040 × 380 × 305 mm</strong>
-                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
                             </div>
-
-                            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                                <a id="jip-finder-quote-btn" href="contact.html?product=1+Meter+Fish+Box" class="jip-btn jip-btn--primary">
-                                    Quote This Exact Size <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </a>
-                                <a href="services.html#catalog" class="jip-btn jip-btn--outline">
-                                    Open Full Catalog
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 8: Client Testimonials & Factory Location Split -->
-        <section class="jip-section jip-section--ice">
-            <div class="jip-container">
-                <div class="jip-section-head jip-reveal">
-                    <div>
-                        <span class="jip-eyebrow">TRUSTED ACROSS SECTORS</span>
-                        <h2 class="jip-section-title">Client Feedback &amp; Puducherry Plant Location</h2>
-                    </div>
-                </div>
-
-                <div class="jip-feedback-layout">
-                    <!-- Verified Customer Reviews Panel -->
-                    <div class="jip-testimonial-box jip-reveal">
-                        <div>
-                            <div class="jip-testimonial-tabs" role="tablist" aria-label="Client testimonials">
-                                <button type="button" class="jip-testimonial-tab is-active" data-quote-idx="0" role="tab" aria-selected="true">
-                                    <span class="jip-avatar-badge">R</span> Reka
-                                </button>
-                                <button type="button" class="jip-testimonial-tab" data-quote-idx="1" role="tab" aria-selected="false">
-                                    <span class="jip-avatar-badge">R</span> Ravi
-                                </button>
-                                <button type="button" class="jip-testimonial-tab" data-quote-idx="2" role="tab" aria-selected="false">
-                                    <span class="jip-avatar-badge">P</span> Pavi
-                                </button>
-                                <button type="button" class="jip-testimonial-tab" data-quote-idx="3" role="tab" aria-selected="false">
-                                    <span class="jip-avatar-badge">S</span> Siva
-                                </button>
-                            </div>
-
-                            <div class="jip-rating-pill__stars" aria-label="5 out of 5 stars" style="font-size: 0.95rem;">
+                            <div class="jip-greview-stars" aria-label="5 out of 5 stars">
                                 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
+                            <p class="jip-greview-text">The thermocol packaging we received was of excellent quality. It provided strong protection for our fragile glassware during shipping. Highly recommended for reliable packaging materials.</p>
+                        </article>
 
-                            <blockquote class="jip-quote-text" id="jip-active-quote">
-                                “The thermocol packaging we received was of excellent quality. It provided strong protection for our fragile glassware during shipping. Highly recommended for businesses looking for reliable packaging materials.”
-                            </blockquote>
-                        </div>
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--peach">R</span>
+                                    <div>
+                                        <strong>Ravi</strong>
+                                        <span>Building Insulation · Verified</span>
+                                    </div>
+                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
+                            </div>
+                            <div class="jip-greview-stars" aria-label="5 out of 5 stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="jip-greview-text">We used thermocol insulation panels for our building project, and they performed exceptionally well in reducing heat. The material was lightweight yet effective for energy efficiency.</p>
+                        </article>
 
-                        <div class="jip-quote-author">
-                            <div>
-                                <strong id="jip-active-author">Reka</strong>
-                                <span id="jip-active-sector">Fragile Glassware &amp; Commercial Shipping</span>
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--pink">P</span>
+                                    <div>
+                                        <strong>Pavi</strong>
+                                        <span>Custom Event Designs · Verified</span>
+                                    </div>
+                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
                             </div>
-                            <div class="jip-swiper-controls">
-                                <button type="button" class="jip-swiper-btn" id="jip-quote-prev" aria-label="Previous review"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                                <button type="button" class="jip-swiper-btn" id="jip-quote-next" aria-label="Next review"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                            <div class="jip-greview-stars" aria-label="5 out of 5 stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
-                        </div>
+                            <p class="jip-greview-text">The customized thermocol designs we ordered for a wedding event were beautifully crafted. The finishing was smooth, and delivery was right on time. Will definitely order again.</p>
+                        </article>
+
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--mint">S</span>
+                                    <div>
+                                        <strong>Siva</strong>
+                                        <span>Dairy Cold-Chain · Verified</span>
+                                    </div>
+                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
+                            </div>
+                            <div class="jip-greview-stars" aria-label="5 out of 5 stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="jip-greview-text">We purchased thermocol ice boxes for transporting dairy products, and they maintained the temperature perfectly. The durability and insulation were top-notch for perishable goods.</p>
+                        </article>
                     </div>
 
-                    <!-- Plant Map & Direct Dispatch Info -->
-                    <div class="jip-map-card jip-reveal jip-delay-1" id="map-section">
-                        <div class="jip-map-card__frame">
-                            <iframe
-                                title="Jaypee Industrial Packaging Factory Location Map"
-                                src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d3902.3730896531524!2d79.76710998937837!3d12.017815899999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e6!4m3!3m2!1d12.0204015!2d79.77060279999999!4m5!1s0x3a53617db356f1d1%3A0x96da4d9bbde814e7!2sOpposite%20to%20HRC%2C%20R.S.No.316%2F18A%2C%20Rawthankuppam%20Main%20Road%2C%20Rawthankuppam%20Tiruchitrambalam%2C%20Pondicherry%2C%20Puducherry%20605111!3m2!1d12.017550199999999!2d79.7702609!5e0!3m2!1sen!2sin!4v1739525625051!5m2!1sen!2sin"
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
-                        <div class="jip-map-card__footer">
-                            <div>
-                                <strong style="display: block; color: var(--jip-ink); font-size: 0.96rem;">Tiruchitrambalam Manufacturing Unit</strong>
-                                <span style="font-size: 0.84rem; color: var(--jip-slate);">Opposite to HRC, R.S.No.316/18A, Rawthankuppam Main Road, Puducherry 605111</span>
+                    <!-- Group 2 (Seamless Loop Clone) -->
+                    <div class="jip-greviews-group" aria-hidden="true">
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--blue">R</span>
+                                    <div>
+                                        <strong>Reka</strong>
+                                        <span>Fragile Glassware · Verified</span>
+                                    </div>
+                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
                             </div>
-                            <a href="contact.html" class="jip-btn jip-btn--primary jip-btn--sm">Contact Plant</a>
+                            <div class="jip-greview-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="jip-greview-text">The thermocol packaging we received was of excellent quality. It provided strong protection for our fragile glassware during shipping. Highly recommended for reliable packaging materials.</p>
+                        </article>
+
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--peach">R</span>
+                                    <div>
+                                        <strong>Ravi</strong>
+                                        <span>Building Insulation · Verified</span>
+                                    </div>
+                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
+                            </div>
+                            <div class="jip-greview-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="jip-greview-text">We used thermocol insulation panels for our building project, and they performed exceptionally well in reducing heat. The material was lightweight yet effective for energy efficiency.</p>
+                        </article>
+
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--pink">P</span>
+                                    <div>
+                                        <strong>Pavi</strong>
+                                        <span>Custom Event Designs · Verified</span>
+                                    </div>
+                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
+                            </div>
+                            <div class="jip-greview-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="jip-greview-text">The customized thermocol designs we ordered for a wedding event were beautifully crafted. The finishing was smooth, and delivery was right on time. Will definitely order again.</p>
+                        </article>
+
+                        <article class="jip-greview-card">
+                            <div class="jip-greview-card__top">
+                                <div class="jip-greview-card__user">
+                                    <span class="jip-greview-avatar jip-greview-avatar--mint">S</span>
+                                    <div>
+                                        <strong>Siva</strong>
+                                        <span>Dairy Cold-Chain · Verified</span>
+                                    </div>
+                                </div>
+                                <svg class="jip-google-g" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                                </svg>
+                            </div>
+                            <div class="jip-greview-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="jip-greview-text">We purchased thermocol ice boxes for transporting dairy products, and they maintained the temperature perfectly. The durability and insulation were top-notch for perishable goods.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Pre-Footer CTA Section (Above Footer) -->
+        <section class="jip-cta-section">
+            <div class="jip-container">
+                <div class="jip-footer-cta jip-reveal">
+                    <img class="jip-footer-cta__bg" src="assets/img/generated/full-banner-home.jpg" alt="White EPS insulated thermocol box, lid, and custom foam packaging on right side">
+                    <div class="jip-footer-cta__scrim" aria-hidden="true"></div>
+                    <svg class="jip-footer-cta__swoosh" viewBox="0 0 190 62" fill="none" aria-hidden="true">
+                        <path d="M0 16 C42 42 98 56 178 62 L0 62 Z" fill="#FF7A00"/>
+                    </svg>
+                    <div class="jip-footer-cta__copy">
+                        <span class="jip-cta-pill">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                            <span>SECURE &amp; INSULATED PACKAGING</span>
+                        </span>
+                        <h2>
+                            Reliable Thermocol Packaging for<br>
+                            <span class="jip-cta-accent">
+                                Product Protection
+                                <svg class="jip-cta-underline" viewBox="0 0 220 8" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M2 6 C72 2 148 2 218 5" stroke="#FF8C1A" stroke-width="2.4" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </h2>
+                        <p>Lightweight cushioning, consistent density, and cold-chain insulation for handling, storage, and export dispatch.</p>
+                        <div class="jip-footer-cta__actions">
+                            <a href="contact.html" class="jip-btn jip-btn--orange">
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i> Request a Quote <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="tel:+919442648428" class="jip-btn jip-btn--cta-phone">
+                                <i class="fas fa-phone-alt" aria-hidden="true"></i> +91 94426 48428
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -619,85 +1016,76 @@
 
     <!-- Footer -->
     <footer class="jip-footer">
-        <div class="jip-container">
-            <div class="jip-footer-cta">
-                <div class="jip-footer-cta__copy">
-                    <h2>Reliable Thermocol Packaging for Product Protection</h2>
-                    <p>Lightweight cushioning, consistent density, and cold-chain insulation for handling, storage, and export dispatch.</p>
-                </div>
-                <div class="jip-footer-cta__actions">
-                    <a href="contact.html" class="jip-btn jip-btn--crimson">Request a Quote <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                    <a href="tel:+919442648428" class="jip-btn jip-btn--glass"><i class="fas fa-phone-alt" aria-hidden="true"></i> +91 94426 48428</a>
-                </div>
-            </div>
-
-            <div class="jip-footer__grid">
-                <div>
-                    <div class="jip-footer__brand">
-                        <div class="jip-footer__brand-logo">
-                            <img src="assets/img/images/original logo.png" alt="Jaypee Industrial Packaging Logo">
+        <div class="jip-footer-wave" aria-hidden="true">
+            <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+                <path d="M0,48 C360,118 1080,-12 1440,56 L1440,110 L0,110 Z" fill="#F97316"/>
+                <path d="M0,56 C360,124 1080,-4 1440,64 L1440,110 L0,110 Z" fill="#051334"/>
+            </svg>
+        </div>
+        <div class="jip-footer-body">
+            <div class="jip-container">
+                <div class="jip-footer__grid">
+                    <div>
+                        <div class="jip-footer__brand">
+                            <div class="jip-footer__brand-logo">
+                                <img src="assets/img/images/original logo.png" alt="Jaypee Industrial Packaging Logo">
+                            </div>
+                            <span class="jip-footer__brand-name">Jaypee Industrial Packaging</span>
                         </div>
-                        <span class="jip-footer__brand-name">Jaypee Industrial Packaging</span>
+                        <p class="jip-footer__desc">
+                            Manufacturing Expanded Polystyrene (EPS) boxes, slabs, blocks, and thermal pipe insulation sections in Puducherry.
+                        </p>
+                        <div class="jip-footer__social">
+                            <a href="https://wa.me/919442648428" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
                     </div>
-                    <p class="jip-footer__desc">
-                        Manufacturing Expanded Polystyrene (EPS) boxes, slabs, blocks, and thermal pipe insulation sections in Puducherry for industrial, pharma, food, and export logistics.
-                    </p>
-                    <form class="jip-newsletter-form" data-newsletter-form novalidate>
-                        <label for="footer-newsletter-email" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email address</label>
-                        <input id="footer-newsletter-email" type="email" placeholder="Enter your email for catalog updates" required>
-                        <button type="submit">Subscribe</button>
-                    </form>
-                    <span class="jip-newsletter-msg" style="font-size: 0.78rem; color: #93C5FD; display: block; min-height: 18px;">We don’t send spam — only product &amp; spec updates.</span>
+
+                    <div>
+                        <h3 class="jip-footer__heading">Our Products</h3>
+                        <ul class="jip-list-reset jip-footer__links">
+                            <li><a href="services.html#catalog">1 Meter Fish Box</a></li>
+                            <li><a href="services.html#catalog">120L &amp; 60L Chests</a></li>
+                            <li><a href="services.html#catalog">57L, 52L &amp; 32L Boxes</a></li>
+                            <li><a href="services.html#divisions">HVAC Pipe &amp; Slabs</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="jip-footer__heading">Quick Links</h3>
+                        <ul class="jip-list-reset jip-footer__links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Products &amp; Specs</a></li>
+                            <li><a href="about.html#cad-explorer">CAD Drawings</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="jip-footer__heading">Factory &amp; Dispatch</h3>
+                        <ul class="jip-list-reset jip-footer__contact-list">
+                            <li>
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                <span>Opposite to HRC, R.S.No.316/18A, Rawthankuppam Main Road, Tiruchitrambalam, Puducherry 605111</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                                <a href="tel:+919442648428">+91 94426 48428</a>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <a href="mailto:pondyinsulation@gmail.com">pondyinsulation@gmail.com</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div>
-                    <h3 class="jip-footer__heading">Our Products</h3>
-                    <ul class="jip-list-reset jip-footer__links">
-                        <li><a href="services.html#catalog">1 Meter Fish Box</a></li>
-                        <li><a href="services.html#catalog">60 Liters &amp; 57 Liters</a></li>
-                        <li><a href="services.html#catalog">52 Liters &amp; 32 Liters</a></li>
-                        <li><a href="services.html#catalog">28 Liters &amp; 20 Liters</a></li>
-                        <li><a href="services.html#catalog">10 Liters &amp; 120 Liters</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="jip-footer__heading">Quick Links</h3>
-                    <ul class="jip-list-reset jip-footer__links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="services.html">Products &amp; Specs</a></li>
-                        <li><a href="about.html#cad-explorer">CAD Drawings</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="jip-footer__heading">Factory &amp; Dispatch</h3>
-                    <ul class="jip-list-reset jip-footer__contact-list">
-                        <li>
-                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                            <span>Opposite to HRC, R.S.No.316/18A, Rawthankuppam Main Road, Tiruchitrambalam, Puducherry 605111</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone-alt" aria-hidden="true"></i>
-                            <a href="tel:+919442648428">+91 94426 48428</a>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope" aria-hidden="true"></i>
-                            <a href="mailto:pondyinsulation@gmail.com">pondyinsulation@gmail.com</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="jip-footer__bottom">
-                <span>&copy; 2026 Jaypee Industrial Packaging. All Rights Reserved.</span>
-                <div class="jip-footer__social">
-                    <a href="https://wa.me/919442648428" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <div class="jip-footer__bottom">
+                    <span>&copy; 2026 Jaypee Industrial Packaging. All Rights Reserved.</span>
+                    <span class="jip-footer__credit">Proudly created with <a href="https://getitmediasolutions.com" target="_blank" rel="noopener noreferrer">getitmediasolutions.com</a></span>
                 </div>
             </div>
         </div>
