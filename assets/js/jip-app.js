@@ -78,6 +78,16 @@
   drawerOpenBtns.forEach((btn) => btn.addEventListener('click', openDrawer));
   if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
   if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+  }
+  if (drawer) {
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+  }
 
   /* =========================================================================
      3. LIGHTBOX MODAL (PRODUCT & CAD SKETCH VIEWER)
@@ -755,13 +765,20 @@
     let currentSlide = 0;
     let autoplayTimer = null;
 
-    function goToSlide(index) {
+    function goToSlide(index, dir) {
       if (!slides.length) return;
-      currentSlide = (index + slides.length) % slides.length;
+      const nextIndex = (index + slides.length) % slides.length;
+      const direction = typeof dir === 'number' ? dir : (nextIndex >= currentSlide ? 1 : -1);
+      heroSlider.style.setProperty('--jip-slide-dir', `${direction > 0 ? 52 : -52}px`);
+      currentSlide = nextIndex;
       slides.forEach((slide, idx) => {
         const active = idx === currentSlide;
-        slide.classList.toggle('is-active', active);
+        slide.classList.remove('is-active');
         slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (active) {
+          void slide.offsetWidth;
+          slide.classList.add('is-active');
+        }
       });
       dots.forEach((dot, idx) => {
         const active = idx === currentSlide;
@@ -774,8 +791,8 @@
       if (prefersReducedMotion || slides.length < 2) return;
       stopAutoplay();
       autoplayTimer = window.setInterval(() => {
-        goToSlide(currentSlide + 1);
-      }, 5500);
+        goToSlide(currentSlide + 1, 1);
+      }, 6000);
     }
 
     function stopAutoplay() {
@@ -787,14 +804,14 @@
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        goToSlide(currentSlide - 1);
+        goToSlide(currentSlide - 1, -1);
         startAutoplay();
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        goToSlide(currentSlide + 1);
+        goToSlide(currentSlide + 1, 1);
         startAutoplay();
       });
     }
@@ -813,13 +830,30 @@
     heroSlider.addEventListener('focusout', startAutoplay);
     heroSlider.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
-        goToSlide(currentSlide - 1);
+        goToSlide(currentSlide - 1, -1);
         startAutoplay();
       } else if (e.key === 'ArrowRight') {
-        goToSlide(currentSlide + 1);
+        goToSlide(currentSlide + 1, 1);
         startAutoplay();
       }
     });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    heroSlider.addEventListener('touchstart', (e) => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    heroSlider.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1, dx < 0 ? 1 : -1);
+        startAutoplay();
+      }
+    }, { passive: true });
 
     startAutoplay();
   }

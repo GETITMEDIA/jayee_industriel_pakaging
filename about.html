@@ -237,7 +237,7 @@
         <!-- Operational Benchmarks Bar -->
         <section class="jip-section" style="padding-block: 56px; border-bottom: 1px solid var(--jip-border);">
             <div class="jip-container">
-                <div class="jip-metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-block: 0;">
+                <div class="jip-benchmarks-grid">
                     <div class="jip-milestone-card" style="text-align: center;">
                         <div class="jip-about-visual__stat-num jip-counter" data-target="10000" style="margin-bottom: 8px;">10000+</div>
                         <p style="margin-bottom: 0; font-weight: 600;">Product Deliveries Completed</p>
@@ -322,26 +322,26 @@
                         <div class="jip-form-grid">
                             <div class="jip-field">
                                 <label for="aq-name">Your Name *</label>
-                                <input id="aq-name" name="name" type="text" placeholder="Enter your full name (e.g., Siva Kumar)" required>
+                                <input id="aq-name" name="name" type="text" placeholder="Enter your name" required>
                                 <span class="jip-field-error"></span>
                             </div>
                             <div class="jip-field">
                                 <label for="aq-phone">Mobile Number *</label>
                                 <div class="jip-phone-wrap">
                                     <span class="jip-phone-prefix">+91</span>
-                                    <input id="aq-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                                    <input id="aq-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Enter mobile number" required>
                                 </div>
                                 <span class="jip-field-error"></span>
                             </div>
                             <div class="jip-field">
                                 <label for="aq-email">Email Address</label>
-                                <input id="aq-email" name="email" type="email" placeholder="e.g., procurement@company.com">
+                                <input id="aq-email" name="email" type="email" placeholder="Enter your email">
                                 <span class="jip-field-error"></span>
                             </div>
                             <div class="jip-field">
                                 <label for="aq-product">Product Type *</label>
                                 <select id="aq-product" name="subject" required>
-                                    <option value="">Select EPS box or insulation type...</option>
+                                    <option value="">Select product type</option>
                                     <option value="1 Meter Fish Box">1 Meter Fish Box</option>
                                     <option value="Molded Box (52L - 120L)">Molded Box (52L – 120L)</option>
                                     <option value="Compact / Pharma Box (10L - 32L)">Compact / Pharma Box (10L – 32L)</option>
@@ -353,7 +353,7 @@
                             </div>
                             <div class="jip-field jip-field--full">
                                 <label for="aq-location">Delivery City &amp; Estimated Quantity</label>
-                                <input id="aq-location" name="message" type="text" placeholder="e.g., Puducherry / Chennai — 500 fish boxes monthly">
+                                <input id="aq-location" name="message" type="text" placeholder="Enter delivery city &amp; estimated quantity">
                                 <span class="jip-field-error"></span>
                             </div>
                         </div>
@@ -517,7 +517,7 @@
                 <button type="button" class="jip-icon-btn" id="jip-lightbox-close" aria-label="Close preview"><i class="fas fa-times" aria-hidden="true"></i></button>
             </div>
             <div class="jip-lightbox__body">
-                <img id="jip-lightbox-img" src="" alt="">
+                <img id="jip-lightbox-img" src="assets/img/images/original logo.png" alt="Technical drawing">
             </div>
         </div>
     </div>
