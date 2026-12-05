@@ -1642,11 +1642,13 @@ ul.jip-list-reset {
     padding: 7px 10px;
     gap: 8px;
   }
+
   .jip-callout__head,
   .jip-callout--tr .jip-callout__head {
     font-size: 0.72rem;
     padding: 4px 8px;
   }
+
   .jip-callout__sub {
     font-size: 0.66rem;
   }
@@ -5763,10 +5765,10 @@ ul.jip-list-reset {
 }
 
 .jip-strength-stat strong.is-orange {
-  color: #D70006;
+  color: #EF4444;
 }
 
-.jip-strength-stat span {
+.jip-strength-stat > span {
   display: block;
   font-size: 0.78rem;
   color: rgba(226, 236, 255, 0.86);
