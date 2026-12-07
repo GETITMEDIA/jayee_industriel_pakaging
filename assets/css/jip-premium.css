@@ -803,10 +803,21 @@ ul.jip-list-reset {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  opacity: 0.24;
-  filter: blur(2.5px) saturate(0.25) contrast(1.04);
+  opacity: 0.30;
+  filter: blur(1.4px) saturate(0.35) contrast(1.06);
   z-index: 0;
   pointer-events: none;
+  animation: jipHeroBackdropKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes jipHeroBackdropKenBurns {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.4%, -1%, 0);
+  }
 }
 
 .jip-hero-studio__wash {
@@ -814,8 +825,8 @@ ul.jip-list-reset {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.86) 54%, rgba(244, 248, 255, 0.56) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.72) 55%, rgba(242, 246, 253, 0.95) 100%);
+    radial-gradient(ellipse 66% 56% at 50% 34%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.80) 56%, rgba(242, 246, 253, 0.48) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.68) 55%, rgba(242, 246, 253, 0.94) 100%);
   pointer-events: none;
 }
 
@@ -6597,5 +6608,169 @@ ul.jip-list-reset {
   .jip-ring-arc,
   .jip-process-card {
     transition: none;
+  }
+}
+
+/*=============================================================================
+  ANIMATED SECTION BACKGROUND SYSTEM (ISOMETRIC EPS SHAPES, CAD DRIFT & GLOW)
+=============================================================================*/
+.jip-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.jip-section > .jip-container,
+.jip-greviews-section > .jip-greviews-viewport {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes jipBgGridDrift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 40px 40px, 40px 40px;
+  }
+}
+
+@keyframes jipBgIsoFloatLeft {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-6px, 12px, 0) scale(0.98);
+    opacity: 0.88;
+  }
+}
+
+@keyframes jipBgIsoFloatRight {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-16px, 16px, 0) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(8px, -14px, 0) scale(0.98);
+    opacity: 0.88;
+  }
+}
+
+@keyframes jipAuroraSweep {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-2%, 3%, 0) scale(1.01);
+  }
+}
+
+/* Layer 1: Animated Drifting CAD Blueprint Grid + Subtle Ambient Brand Glow */
+.jip-heritage-section::after,
+.jip-story-section::after,
+.jip-strength-section::after,
+.jip-process-section::after,
+.jip-studio-section::after,
+.jip-greviews-section::after,
+.jip-section--ice::after,
+.jip-contact-section::after {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(10, 36, 114, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 36, 114, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: jipBgGridDrift 24s linear infinite;
+}
+
+/* Layer 2: Animated Isometric EPS Cube & Hex Engineering Silhouettes (Side-Anchored) */
+.jip-heritage-section::before,
+.jip-process-section::before,
+.jip-greviews-section::before,
+.jip-section--ice::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  bottom: -20px;
+  left: -10px;
+  width: clamp(240px, 34vw, 480px);
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat-y;
+  background-size: 320px 320px;
+  background-position: left top;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' fill='none'%3E%3Cg stroke='%230A2472' stroke-opacity='0.11' stroke-width='1.5'%3E%3Cpolygon points='95,38 155,72 155,140 95,174 35,140 35,72'/%3E%3Cpolyline points='35,72 95,106 155,72'/%3E%3Cline x1='95' y1='106' x2='95' y2='174'/%3E%3Cpolygon points='205,168 255,196 255,252 205,280 155,252 155,196'/%3E%3Cpolyline points='155,196 205,224 255,196'/%3E%3Cline x1='205' y1='224' x2='205' y2='280'/%3E%3C/g%3E%3Cg stroke='%23D70006' stroke-opacity='0.10' stroke-width='1.4'%3E%3Ccircle cx='228' cy='82' r='26'/%3E%3Ccircle cx='228' cy='82' r='14'/%3E%3Ccircle cx='78' cy='250' r='18'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(90deg, #000000 18%, rgba(0, 0, 0, 0.55) 62%, transparent 96%);
+  mask-image: linear-gradient(90deg, #000000 18%, rgba(0, 0, 0, 0.55) 62%, transparent 96%);
+  animation: jipBgIsoFloatLeft 14s ease-in-out infinite alternate;
+}
+
+.jip-strength-section::before,
+.jip-studio-section::before,
+.jip-story-section::before,
+.jip-contact-section::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  bottom: -20px;
+  right: -10px;
+  width: clamp(240px, 34vw, 480px);
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat-y;
+  background-size: 320px 320px;
+  background-position: right top;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' fill='none'%3E%3Cg stroke='%230A2472' stroke-opacity='0.11' stroke-width='1.5'%3E%3Cpolygon points='215,44 275,78 275,146 215,180 155,146 155,78'/%3E%3Cpolyline points='155,78 215,112 275,78'/%3E%3Cline x1='215' y1='112' x2='215' y2='180'/%3E%3Cpolygon points='105,176 155,204 155,260 105,288 55,260 55,204'/%3E%3Cpolyline points='55,204 105,232 155,204'/%3E%3Cline x1='105' y1='232' x2='105' y2='288'/%3E%3C/g%3E%3Cg stroke='%23D70006' stroke-opacity='0.10' stroke-width='1.4'%3E%3Ccircle cx='92' cy='90' r='22'/%3E%3Ccircle cx='92' cy='90' r='11'/%3E%3Ccircle cx='240' cy='256' r='20'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(270deg, #000000 18%, rgba(0, 0, 0, 0.55) 62%, transparent 96%);
+  mask-image: linear-gradient(270deg, #000000 18%, rgba(0, 0, 0, 0.55) 62%, transparent 96%);
+  animation: jipBgIsoFloatRight 16s ease-in-out infinite alternate;
+}
+
+/* Soft Animated Brand Light Sweep on Standard Light Sections */
+.jip-section:not(.jip-heritage-section):not(.jip-stage-section):not(.jip-strength-section):not(.jip-process-section):not(.jip-studio-section):not(.jip-greviews-section):not(.jip-story-section):not(.jip-section--ice):not(.jip-cad-studio):not(.jip-contact-section)::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(10, 36, 114, 0.055) 0%, transparent 42%),
+    radial-gradient(circle at 82% 72%, rgba(215, 0, 6, 0.045) 0%, transparent 40%);
+  animation: jipAuroraSweep 18s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jip-hero-studio__backdrop,
+  .jip-heritage-section::after,
+  .jip-story-section::after,
+  .jip-strength-section::after,
+  .jip-process-section::after,
+  .jip-studio-section::after,
+  .jip-greviews-section::after,
+  .jip-section--ice::after,
+  .jip-contact-section::after,
+  .jip-heritage-section::before,
+  .jip-process-section::before,
+  .jip-greviews-section::before,
+  .jip-section--ice::before,
+  .jip-strength-section::before,
+  .jip-studio-section::before,
+  .jip-story-section::before,
+  .jip-contact-section::before {
+    animation: none !important;
   }
 }
