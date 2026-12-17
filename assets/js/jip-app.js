@@ -699,6 +699,26 @@
       cavity: '195 × 160 × 130 mm',
       outer: '235 × 200 mm footprint',
       quote: 'contact.html?product=Custom+Molded+Shape+Packaging'
+    },
+    'cad-65l': {
+      img: 'assets/img/images/65lts-icebox.png',
+      cad: true,
+      badge: 'CAD BLUEPRINT · 35 MM WALL',
+      title: '65 Liters Ice Box CAD Drawing',
+      desc: 'Heavy-duty ribbed 65-liter insulated ice box with 35 mm walls, 40 mm base, 55 mm lid, and R15/R10 corner radii.',
+      cavity: '700 × 410 × 260 mm',
+      outer: '770 × 480 × 300 mm',
+      quote: 'contact.html?product=65+Liters+Ice+Box'
+    },
+    'cad-5l': {
+      img: 'assets/img/images/5lts.png',
+      cad: true,
+      badge: 'CAD BLUEPRINT · 17.5 MM WALL',
+      title: '5 Liters Box CAD Drawing',
+      desc: 'Compact 5-liter insulated enclosure with 17.5 mm walls, 20 mm base, JIP embossed bottom, and R25 external corner radii.',
+      cavity: '200 × 170 × 130 mm',
+      outer: '235 × 208 × 150 mm',
+      quote: 'contact.html?product=5+Liters+Box'
     }
   };
 
