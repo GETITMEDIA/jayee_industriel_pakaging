@@ -600,6 +600,16 @@
       outer: '740 × 480 × 540 mm',
       quote: 'contact.html?product=120+Liters+Box'
     },
+    '65l': {
+      img: 'assets/img/generated/box-65l-icebox.jpg',
+      cad: false,
+      badge: '65 LITERS · 35 MM WALL · ICE BOX',
+      title: '65 Liters Heavy-Duty Ice Box',
+      desc: 'Ribbed commercial ice box engineered with 35 mm walls, 40 mm base, and 55 mm grid-reinforced lid for extended cold retention.',
+      cavity: '700 × 410 × 260 mm',
+      outer: '770 × 480 × 300 mm',
+      quote: 'contact.html?product=65+Liters+Ice+Box'
+    },
     '60l': {
       img: 'assets/img/images/601.webp',
       cad: false,
@@ -660,6 +670,16 @@
       outer: '370 × 330 × 310 mm',
       quote: 'contact.html?product=20+Liters+Box'
     },
+    '15l': {
+      img: 'assets/img/generated/box-15l.jpg',
+      cad: false,
+      badge: '15 LITERS · 25 MM WALL',
+      title: '15 Liters Molded Cold-Chain Box',
+      desc: 'Sleek rectangular 25 mm-wall insulated shipper built for pharma kits, specialty foods, and courier cold-chain dispatch.',
+      cavity: '400 × 300 × 140 mm',
+      outer: '450 × 350 × 160 mm',
+      quote: 'contact.html?product=15+Liters+Box'
+    },
     '10l': {
       img: 'assets/img/images/t10.png',
       cad: false,
@@ -670,6 +690,16 @@
       outer: '330 × 255 × 175 mm',
       quote: 'contact.html?product=10+Liters+Box'
     },
+    '5l': {
+      img: 'assets/img/generated/box-5l.jpg',
+      cad: false,
+      badge: '5 LITERS · 17.5 MM WALL · R25 CORNERS',
+      title: '5 Liters Compact Pharma & Sample Box',
+      desc: 'Compact near-square insulated shipper with smooth R25 outer corners, 20 mm base, stepped lid seal, and JIP embossed base.',
+      cavity: '200 × 170 × 130 mm',
+      outer: '235 × 208 × 150 mm',
+      quote: 'contact.html?product=5+Liters+Box'
+    },
     'cad-medi': {
       img: 'assets/img/images/medi.jpg',
       cad: true,
@@ -678,7 +708,7 @@
       desc: 'Engineering blueprint showing stepped interlocking lid seal, 41.5 mm body wall, and R10/R15 corner radii.',
       cavity: '502 × 302 × 300 mm',
       outer: '585 × 385 × 344 mm',
-      quote: 'contact.html?product=Custom+Molded+Shape+Packaging'
+      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
     },
     'cad-15l': {
       img: 'assets/img/images/15lts.jpg',
@@ -687,8 +717,8 @@
       title: '15 Liters Tooling Drawing',
       desc: 'Strip-frame mounted mold specification engineered with 25 mm insulated walls and brass ejector tooling.',
       cavity: '400 × 300 × 140 mm',
-      outer: '450 × 350 mm footprint',
-      quote: 'contact.html?product=Custom+Molded+Shape+Packaging'
+      outer: '450 × 350 × 160 mm',
+      quote: 'contact.html?product=15+Liters+Box'
     },
     'cad-3l': {
       img: 'assets/img/images/3lts.jpeg',
@@ -698,7 +728,7 @@
       desc: 'Compact 20 mm-wall diagnostic shipper CAD drawing with stepped lip seal and R25 external corner radii.',
       cavity: '195 × 160 × 130 mm',
       outer: '235 × 200 mm footprint',
-      quote: 'contact.html?product=Custom+Molded+Shape+Packaging'
+      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
     },
     'cad-65l': {
       img: 'assets/img/images/65lts-icebox.png',
@@ -719,6 +749,26 @@
       cavity: '200 × 170 × 130 mm',
       outer: '235 × 208 × 150 mm',
       quote: 'contact.html?product=5+Liters+Box'
+    },
+    'oem-cradle': {
+      img: 'assets/img/generated/shape-molded-cradle.jpg',
+      cad: false,
+      badge: 'CUSTOM SHAPE MOLDING · OEM CRADLE',
+      title: 'Dual-Cavity Appliance & Motor Molded Cradle',
+      desc: 'Precision steam-molded EPS shock-absorbing cradle engineered with dual circular housing cavities, locating bosses, and diagonal rib structure.',
+      cavity: 'Custom OEM CAD Geometry',
+      outer: 'Custom Aluminum Die Tooling',
+      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
+    },
+    'oem-topbottom': {
+      img: 'assets/img/generated/shape-molded-top-bottom.jpg',
+      cad: false,
+      badge: 'CUSTOM SHAPE MOLDING · TOP & BOTTOM',
+      title: 'Contoured Top Ring & Bottom Base Inserts',
+      desc: 'Matched pair of high-density EPS appliance stabilizer inserts featuring center-aperture TOP ring and embossed contoured BOTTOM support base.',
+      cavity: 'Matched Top & Bottom Pair',
+      outer: 'Custom Density & Dimensions',
+      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
     }
   };
 
