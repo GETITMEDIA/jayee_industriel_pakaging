@@ -324,6 +324,18 @@ ul.jip-list-reset {
   gap: 14px;
 }
 
+.jip-topbar__dispatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(232, 240, 255, 0.92);
+}
+
+.jip-topbar__dispatch i {
+  color: #93C5FD;
+  font-size: 0.8rem;
+}
+
 .jip-topbar__dir-link {
   display: inline-flex;
   align-items: center;
@@ -845,11 +857,13 @@ ul.jip-list-reset {
   position: relative;
   z-index: 2;
   width: 100%;
+  display: grid;
+  overflow-anchor: none;
 }
 
 .jip-hero-slide {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
   display: flex;
   align-items: center;
   opacity: 0;
@@ -859,7 +873,6 @@ ul.jip-list-reset {
 }
 
 .jip-hero-slide.is-active {
-  position: relative;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -5332,33 +5345,36 @@ ul.jip-list-reset {
 
 .jip-deck-card {
   position: relative;
-  flex: 0.72 1 0%;
+  flex-grow: 0.72;
+  flex-shrink: 1;
+  flex-basis: 0%;
   min-width: 76px;
   border-radius: 20px;
   overflow: hidden;
   background: #07122E;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 44px rgba(2, 8, 28, 0.45);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+  contain: layout paint;
+  will-change: flex-grow;
+  transition: flex-grow 1.15s cubic-bezier(0.33, 0, 0.15, 1), border-color 0.6s ease;
   outline: none;
 }
 
 .jip-deck-card:not(.is-active):hover,
 .jip-deck-card:not(.is-active):focus-visible {
-  flex: 0.88 1 0%;
   border-color: rgba(147, 197, 253, 0.5);
 }
 
 .jip-deck-card.is-active {
-  flex: 4.1 1 0%;
+  flex-grow: 4.1;
   cursor: default;
   border-color: rgba(147, 197, 253, 0.6);
-  box-shadow: 0 26px 56px rgba(2, 8, 28, 0.68);
 }
 
-/* Media container — 100% sharp & unobstructed on active card */
+/* Media container — fixed full-bleed GPU layer (zero layout/bottom repaint) */
 .jip-deck-card__media {
   position: absolute;
   inset: 0;
@@ -5366,29 +5382,38 @@ ul.jip-list-reset {
   z-index: 1;
 }
 
-.jip-deck-card.is-active .jip-deck-card__media {
-  position: relative;
-  inset: auto;
-  flex: 1 1 auto;
-  min-height: 0;
+.jip-deck-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 11, 28, 0.58) 0%, rgba(5, 11, 28, 0.72) 100%);
+  opacity: 1;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 1s cubic-bezier(0.33, 0, 0.15, 1);
+}
+
+.jip-deck-card.is-active .jip-deck-card__media::after {
+  opacity: 0;
 }
 
 .jip-deck-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 42%;
   display: block;
-  filter: brightness(0.46) contrast(1.05);
-  transition: filter 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.06) translateZ(0);
+  will-change: transform;
+  transition: transform 1.25s cubic-bezier(0.33, 0, 0.15, 1);
 }
 
 .jip-deck-card.is-active .jip-deck-card__img {
-  filter: none;
-  transform: scale(1);
+  transform: scale(1) translateZ(0);
 }
 
 .jip-deck-card__tag-float {
-  display: none;
+  display: inline-block;
   position: absolute;
   top: 16px;
   left: 16px;
@@ -5403,15 +5428,24 @@ ul.jip-list-reset {
   border: 1px solid rgba(147, 197, 253, 0.45);
   padding: 5px 12px;
   border-radius: 999px;
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: opacity, transform;
+  transition: opacity 0.35s ease, transform 0.4s ease;
 }
 
 .jip-deck-card.is-active .jip-deck-card__tag-float {
-  display: inline-block;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.33, 0, 0.15, 1) 0.3s, transform 0.7s cubic-bezier(0.33, 0, 0.15, 1) 0.3s;
 }
 
-/* Collapsed Blade Spine */
+/* Collapsed Blade Spine — pure GPU opacity cross-fade */
 .jip-deck-card__spine {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 3;
   height: 100%;
   display: flex;
@@ -5419,10 +5453,15 @@ ul.jip-list-reset {
   align-items: center;
   justify-content: space-between;
   padding: 22px 10px;
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity 0.6s ease 0.35s;
 }
 
 .jip-deck-card.is-active .jip-deck-card__spine {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 
 .jip-deck-card__num {
@@ -5458,30 +5497,43 @@ ul.jip-list-reset {
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #FFFFFF;
   font-size: 0.8rem;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
 .jip-deck-card:hover .jip-deck-card__plus {
   background: var(--jip-crimson);
   border-color: var(--jip-crimson);
+  transform: scale(1.08);
 }
 
-/* Clean Bottom Info Dock (sits BELOW image, zero overlap, zero blur) */
+/* Clean Bottom Info Dock — slow silky GPU translate3d + opacity slide-up */
 .jip-deck-card__body {
-  display: none;
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 92px;
+  min-width: 440px;
   z-index: 4;
-  background: #07122E;
+  background: rgba(7, 18, 46, 0.96);
   border-top: 1px solid rgba(147, 197, 253, 0.22);
-  padding: 18px 24px;
-  flex-shrink: 0;
-}
-
-.jip-deck-card.is-active .jip-deck-card__body {
+  padding: 16px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.33, 0, 0.15, 1);
+}
+
+.jip-deck-card.is-active .jip-deck-card__body {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  transition: opacity 0.7s ease 0.28s, transform 0.85s cubic-bezier(0.33, 0, 0.15, 1) 0.2s;
 }
 
 .jip-deck-card__info {
@@ -5534,14 +5586,30 @@ ul.jip-list-reset {
   }
 
   .jip-deck-card.is-active .jip-deck-card__media {
+    position: relative;
+    bottom: auto;
     height: 250px;
     flex: none;
   }
 
   .jip-deck-card__spine {
+    position: relative;
     flex-direction: row;
     height: 70px;
     padding: 14px 18px;
+  }
+
+  .jip-deck-card.is-active .jip-deck-card__spine {
+    display: none;
+  }
+
+  .jip-deck-card__body {
+    display: none;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    opacity: 1;
+    transform: none;
   }
 
   .jip-deck-card__vtitle {
@@ -5555,6 +5623,7 @@ ul.jip-list-reset {
   }
 
   .jip-deck-card.is-active .jip-deck-card__body {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;

@@ -521,11 +521,49 @@
       });
     };
 
+    let deckHoverTimer = null;
+    let deckLockUntil = 0;
+    let lastActivateX = -999;
+    let lastActivateY = -999;
+
     deckCards.forEach((card, index) => {
       card.addEventListener('pointerenter', (e) => {
         if (e.pointerType !== 'touch' && window.matchMedia('(min-width: 992px)').matches) {
-          activateDeckCard(card);
+          if (card.classList.contains('is-active')) return;
+          // Ignore synthetic pointerenter caused by neighboring blades shifting under a stationary cursor
+          const moved = Math.hypot(e.clientX - lastActivateX, e.clientY - lastActivateY);
+          if (moved < 10 || performance.now() < deckLockUntil) return;
+
+          clearTimeout(deckHoverTimer);
+          const enterX = e.clientX;
+          const enterY = e.clientY;
+          deckHoverTimer = setTimeout(() => {
+            lastActivateX = enterX;
+            lastActivateY = enterY;
+            deckLockUntil = performance.now() + 900;
+            requestAnimationFrame(() => activateDeckCard(card));
+          }, 80);
         }
+      });
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'touch' && window.matchMedia('(min-width: 992px)').matches) {
+          if (card.classList.contains('is-active')) return;
+          const moved = Math.hypot(e.clientX - lastActivateX, e.clientY - lastActivateY);
+          if (moved >= 14 && performance.now() >= deckLockUntil) {
+            clearTimeout(deckHoverTimer);
+            const moveX = e.clientX;
+            const moveY = e.clientY;
+            deckHoverTimer = setTimeout(() => {
+              lastActivateX = moveX;
+              lastActivateY = moveY;
+              deckLockUntil = performance.now() + 900;
+              requestAnimationFrame(() => activateDeckCard(card));
+            }, 80);
+          }
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        clearTimeout(deckHoverTimer);
       });
       card.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
@@ -861,7 +899,11 @@
       if (prefersReducedMotion || slides.length < 2) return;
       stopAutoplay();
       autoplayTimer = window.setInterval(() => {
-        goToSlide(currentSlide + 1, 1);
+        // Only advance hero slides while hero is actually visible in viewport
+        const rect = heroSlider.getBoundingClientRect();
+        if (rect.bottom > 80 && rect.top < window.innerHeight) {
+          goToSlide(currentSlide + 1, 1);
+        }
       }, 6000);
     }
 
