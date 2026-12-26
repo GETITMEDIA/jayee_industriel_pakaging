@@ -115,11 +115,11 @@
                 <!-- Category Filter Pills -->
                 <div class="jip-catalog-toolbar jip-reveal">
                     <div class="jip-filter-pills" role="group" aria-label="Filter gallery photos">
-                        <button type="button" class="jip-filter-pill is-active" data-gallery-filter="all">All Products (27)</button>
+                        <button type="button" class="jip-filter-pill is-active" data-gallery-filter="all">All Products (26)</button>
                         <button type="button" class="jip-filter-pill" data-gallery-filter="boxes">9 Standard EPS Boxes (9)</button>
                         <button type="button" class="jip-filter-pill" data-gallery-filter="shape">Shape Molded (13)</button>
                         <button type="button" class="jip-filter-pill" data-gallery-filter="custom">Pipe Sections &amp; Sheets (2)</button>
-                        <button type="button" class="jip-filter-pill" data-gallery-filter="factory">Factory Unit (3)</button>
+                        <button type="button" class="jip-filter-pill" data-gallery-filter="factory">Factory Unit (2)</button>
                     </div>
                 </div>
 
@@ -392,18 +392,7 @@
                         </figcaption>
                     </figure>
 
-                    <!-- Factory Unit (3 Items) -->
-                    <figure class="jip-photo-card jip-reveal" data-gallery-cat="factory" data-lightbox-src="assets/img/images/factoryy.jpg" data-lightbox-title="Automated EPS Steam Molding Machinery — Jaypee Plant">
-                        <div class="jip-photo-card__media">
-                            <img src="assets/img/images/factoryy.jpg" alt="Automated EPS steam molding machinery at Jaypee Industrial Packaging" loading="lazy">
-                            <span class="jip-photo-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
-                        </div>
-                        <figcaption class="jip-photo-card__cap">
-                            <span class="jip-photo-card__tag">Factory Unit</span>
-                            <strong>Automated EPS Molding Machinery</strong>
-                        </figcaption>
-                    </figure>
-
+                    <!-- Factory Unit (2 Items) -->
                     <figure class="jip-photo-card jip-reveal" data-gallery-cat="factory" data-lightbox-src="assets/img/generated/Blue Industrial Warehouse with Navy Gates.png" data-lightbox-title="Jaypee Industrial Packaging — Manufacturing Warehouse">
                         <div class="jip-photo-card__media">
                             <img src="assets/img/generated/Blue Industrial Warehouse with Navy Gates.png" alt="Jaypee Industrial Packaging blue industrial warehouse exterior" loading="lazy">
@@ -526,13 +515,15 @@
     </aside>
 
     <!-- Lightbox Modal -->
-    <div class="jip-lightbox" id="jip-lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
-        <button type="button" class="jip-lightbox__close" id="jip-lightbox-close" aria-label="Close viewer">
-            <i class="fas fa-times" aria-hidden="true"></i>
-        </button>
-        <div class="jip-lightbox__inner">
-            <img id="jip-lightbox-img" src="" alt="">
-            <p class="jip-lightbox__caption" id="jip-lightbox-caption"></p>
+    <div class="jip-lightbox" id="jip-lightbox" role="dialog" aria-modal="true" aria-labelledby="jip-lightbox-title">
+        <div class="jip-lightbox__dialog">
+            <div class="jip-lightbox__head">
+                <h3 id="jip-lightbox-title">Gallery Preview</h3>
+                <button type="button" class="jip-icon-btn" id="jip-lightbox-close" aria-label="Close preview"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <div class="jip-lightbox__body">
+                <img id="jip-lightbox-img" src="assets/img/images/original logo.png" alt="Gallery preview">
+            </div>
         </div>
     </div>
 
