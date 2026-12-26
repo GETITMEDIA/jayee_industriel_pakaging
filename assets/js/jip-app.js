@@ -606,7 +606,7 @@
     node.addEventListener('mouseenter', activateRail);
   });
 
-  // Homepage Interactive Box Size Finder & Blueprint Studio
+  // Homepage Interactive Product Size Finder (9 Official Boxes + 2 Custom Order Lines)
   const finderChips = document.querySelectorAll('[data-finder-key]');
   const finderMediaWrap = document.getElementById('jip-finder-media-wrap');
   const finderImg = document.getElementById('jip-finder-img');
@@ -619,7 +619,7 @@
 
   const finderCatalog = {
     '1m': {
-      img: 'assets/img/images/fish box.webp',
+      img: 'assets/img/products/box-1m-fish.jpg',
       cad: false,
       badge: 'EXPORT FLAGSHIP · ~25–27.5 MM WALL',
       title: '1 Meter Seafood & Export Fish Box',
@@ -629,77 +629,67 @@
       quote: 'contact.html?product=1+Meter+Fish+Box'
     },
     '120l': {
-      img: 'assets/img/images/120.webp',
+      img: 'assets/img/products/box-120l.jpg',
       cad: false,
       badge: '120 LITERS · EXTRA-DEEP CHEST',
       title: '120 Liters Bulk Storage Box',
-      desc: 'Maximum-volume thermal box for bulk seafood processing, ice storage, and dairy distribution.',
+      desc: 'Maximum-volume extra-deep thermal box for bulk seafood processing, ice storage, and dairy distribution.',
       cavity: '665 × 465 × 395 mm',
       outer: '740 × 480 × 540 mm',
       quote: 'contact.html?product=120+Liters+Box'
     },
-    '65l': {
-      img: 'assets/img/generated/box-65l-icebox.jpg',
-      cad: false,
-      badge: '65 LITERS · 35 MM WALL · ICE BOX',
-      title: '65 Liters Heavy-Duty Ice Box',
-      desc: 'Ribbed commercial ice box engineered with 35 mm walls, 40 mm base, and 55 mm grid-reinforced lid for extended cold retention.',
-      cavity: '700 × 410 × 260 mm',
-      outer: '770 × 480 × 300 mm',
-      quote: 'contact.html?product=65+Liters+Ice+Box'
-    },
     '60l': {
-      img: 'assets/img/images/601.webp',
+      img: 'assets/img/products/box-60l.jpg',
       cad: false,
       badge: '60 LITERS · ~30–32.5 MM WALL',
-      title: '60 Liters Ribbed Export Box',
-      desc: 'Reinforced vertical ribs provide stacking rigidity across commercial seafood and fresh food logistics.',
+      title: '60 Liters Commercial Cold-Chain Box',
+      desc: 'Smooth-walled heavy-duty insulated container for commercial seafood, dairy, and fresh food logistics.',
       cavity: '595 × 395 × 290 mm',
       outer: '655 × 460 × 365 mm',
       quote: 'contact.html?product=60+Liters+Box'
     },
     '57l': {
-      img: 'assets/img/images/57.webp',
+      img: 'assets/img/products/box-57l.jpg',
       cad: false,
-      badge: '57 LITERS · WIDE FOOTPRINT',
-      title: '57 Liters Tray-Pack Box',
-      desc: 'Wide internal footprint designed for stacked tray packs, cold-chain pouches, and dairy crates.',
+      badge: '57 LITERS · RIBBED & GRID LID',
+      title: '57 Liters Wide-Footprint Box',
+      desc: 'Wide internal footprint with narrow vertical wall ribs and 4×3 grid-reinforced lid for export cartons.',
       cavity: '585 × 435 × 255 mm',
       outer: '640 × 495 × 315 mm',
       quote: 'contact.html?product=57+Liters+Box'
     },
     '52l': {
-      img: 'assets/img/images/52.webp',
+      img: 'assets/img/products/box-52l.jpg',
       cad: false,
-      badge: '52 LITERS · ~32 MM WALL',
+      badge: '52 LITERS · U-RIBBED & GRID LID',
       title: '52 Liters Commercial Box',
-      desc: 'Balanced medium-heavy container built for long-distance road and rail cold-chain transit.',
+      desc: 'Balanced medium-heavy container featuring wide rounded-arch vertical ribs and 4×3 grid-panel lid.',
       cavity: '556 × 405 × 250 mm',
       outer: '620 × 470 × 310 mm',
       quote: 'contact.html?product=52+Liters+Box'
     },
     '32l': {
-      img: 'assets/img/images/32.webp',
+      img: 'assets/img/products/box-32l.jpg',
       cad: false,
       badge: '32 LITERS · ~32.5–35 MM WALL',
-      title: '32 Liters Heavy-Wall Box',
+      title: '32 Liters Low-Profile Ribbed Box',
       desc: 'Extra-thick EPS walls extend thermal hold duration for dairy, frozen foods, and pharma reagents.',
       cavity: '510 × 305 × 195 mm',
       outer: '580 × 370 × 250 mm',
       quote: 'contact.html?product=32+Liters+Box'
     },
     '28l': {
-      img: 'assets/img/images/28.webp',
+      img: 'assets/img/products/box-28l.jpg',
       cad: false,
-      badge: '28 LITERS · LOW-PROFILE',
+      badge: '28 LITERS · LOW-PROFILE COURIER',
       title: '28 Liters Air-Freight Shipper',
-      desc: 'Low-height molded shipper tailored for courier cartons and air-cargo cold-chain boxes.',
+      desc: 'Low-height arch-ribbed molded shipper tailored for courier cartons and air-cargo cold-chain boxes.',
       cavity: '455 × 315 × 165 mm',
       outer: '520 × 375 × 245 mm',
       quote: 'contact.html?product=28+Liters+Box'
     },
     '20l': {
-      img: 'assets/img/images/20.webp',
+      img: 'assets/img/products/box-20l.jpg',
       cad: false,
       badge: '20 LITERS · ~25 MM WALL',
       title: '20 Liters Compact Cube Box',
@@ -708,18 +698,8 @@
       outer: '370 × 330 × 310 mm',
       quote: 'contact.html?product=20+Liters+Box'
     },
-    '15l': {
-      img: 'assets/img/generated/box-15l.jpg',
-      cad: false,
-      badge: '15 LITERS · 25 MM WALL',
-      title: '15 Liters Molded Cold-Chain Box',
-      desc: 'Sleek rectangular 25 mm-wall insulated shipper built for pharma kits, specialty foods, and courier cold-chain dispatch.',
-      cavity: '400 × 300 × 140 mm',
-      outer: '450 × 350 × 160 mm',
-      quote: 'contact.html?product=15+Liters+Box'
-    },
     '10l': {
-      img: 'assets/img/images/t10.png',
+      img: 'assets/img/products/box-10l.jpg',
       cad: false,
       badge: '10 LITERS · COMPACT SHIPPER',
       title: '10 Liters Pharma & Sample Box',
@@ -728,85 +708,45 @@
       outer: '330 × 255 × 175 mm',
       quote: 'contact.html?product=10+Liters+Box'
     },
-    '5l': {
-      img: 'assets/img/generated/box-5l.jpg',
+    'eps-pipe': {
+      img: 'assets/img/products/eps-pipe-section.jpg',
       cad: false,
-      badge: '5 LITERS · 17.5 MM WALL · R25 CORNERS',
-      title: '5 Liters Compact Pharma & Sample Box',
-      desc: 'Compact near-square insulated shipper with smooth R25 outer corners, 20 mm base, stepped lid seal, and JIP embossed base.',
-      cavity: '200 × 170 × 130 mm',
-      outer: '235 × 208 × 150 mm',
-      quote: 'contact.html?product=5+Liters+Box'
+      badge: 'CUSTOM ORDER ONLY · ANY SIZE',
+      title: 'EPS Pipe Section',
+      desc: 'Custom-molded half-shell Expanded Polystyrene pipe insulation sections manufactured to any required diameter and thickness.',
+      cavity: 'Custom Inner Bore Size',
+      outer: 'Manufactured on Order',
+      quote: 'contact.html?product=EPS+Pipe+Sections+(Custom+Order)'
     },
-    'cad-medi': {
-      img: 'assets/img/images/medi.jpg',
-      cad: true,
-      badge: 'CAD BLUEPRINT · 41.5 MM WALL',
-      title: 'Medicine Cold-Chain Box CAD Sketch',
-      desc: 'Engineering blueprint showing stepped interlocking lid seal, 41.5 mm body wall, and R10/R15 corner radii.',
-      cavity: '502 × 302 × 300 mm',
-      outer: '585 × 385 × 344 mm',
-      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
-    },
-    'cad-15l': {
-      img: 'assets/img/images/15lts.jpg',
-      cad: true,
-      badge: 'CAD TOOLING · BRASS EJECTORS',
-      title: '15 Liters Tooling Drawing',
-      desc: 'Strip-frame mounted mold specification engineered with 25 mm insulated walls and brass ejector tooling.',
-      cavity: '400 × 300 × 140 mm',
-      outer: '450 × 350 × 160 mm',
-      quote: 'contact.html?product=15+Liters+Box'
-    },
-    'cad-3l': {
-      img: 'assets/img/images/3lts.jpeg',
-      cad: true,
-      badge: 'CAD BLUEPRINT · 20 MM WALL',
-      title: '3 Liters Compact Box CAD Sketch',
-      desc: 'Compact 20 mm-wall diagnostic shipper CAD drawing with stepped lip seal and R25 external corner radii.',
-      cavity: '195 × 160 × 130 mm',
-      outer: '235 × 200 mm footprint',
-      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
-    },
-    'cad-65l': {
-      img: 'assets/img/images/65lts-icebox.png',
-      cad: true,
-      badge: 'CAD BLUEPRINT · 35 MM WALL',
-      title: '65 Liters Ice Box CAD Drawing',
-      desc: 'Heavy-duty ribbed 65-liter insulated ice box with 35 mm walls, 40 mm base, 55 mm lid, and R15/R10 corner radii.',
-      cavity: '700 × 410 × 260 mm',
-      outer: '770 × 480 × 300 mm',
-      quote: 'contact.html?product=65+Liters+Ice+Box'
-    },
-    'cad-5l': {
-      img: 'assets/img/images/5lts.png',
-      cad: true,
-      badge: 'CAD BLUEPRINT · 17.5 MM WALL',
-      title: '5 Liters Box CAD Drawing',
-      desc: 'Compact 5-liter insulated enclosure with 17.5 mm walls, 20 mm base, JIP embossed bottom, and R25 external corner radii.',
-      cavity: '200 × 170 × 130 mm',
-      outer: '235 × 208 × 150 mm',
-      quote: 'contact.html?product=5+Liters+Box'
-    },
-    'oem-cradle': {
-      img: 'assets/img/generated/shape-molded-cradle.jpg',
+    'eps-sheets': {
+      img: 'assets/img/products/eps-sheets.webp',
       cad: false,
-      badge: 'CUSTOM SHAPE MOLDING · OEM CRADLE',
-      title: 'Dual-Cavity Appliance & Motor Molded Cradle',
-      desc: 'Precision steam-molded EPS shock-absorbing cradle engineered with dual circular housing cavities, locating bosses, and diagonal rib structure.',
-      cavity: 'Custom OEM CAD Geometry',
-      outer: 'Custom Aluminum Die Tooling',
-      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
+      badge: 'CUSTOM ORDER ONLY · ANY DIMENSIONS',
+      title: 'EPS Sheets',
+      desc: 'Precision-cut Expanded Polystyrene thermal insulation sheets manufactured to any required dimensions on custom order basis.',
+      cavity: 'Any Custom Thickness',
+      outer: 'Any Custom L × W Size',
+      quote: 'contact.html?product=EPS+Thermal+Sheets+(Custom+Order)'
     },
-    'oem-topbottom': {
-      img: 'assets/img/generated/shape-molded-top-bottom.jpg',
+    'shape-cradle': {
+      img: 'assets/img/products/shape-molded-cradle.jpg',
       cad: false,
-      badge: 'CUSTOM SHAPE MOLDING · TOP & BOTTOM',
-      title: 'Contoured Top Ring & Bottom Base Inserts',
-      desc: 'Matched pair of high-density EPS appliance stabilizer inserts featuring center-aperture TOP ring and embossed contoured BOTTOM support base.',
-      cavity: 'Matched Top & Bottom Pair',
-      outer: 'Custom Density & Dimensions',
-      quote: 'contact.html?product=Custom+Shape+Molded+OEM+Inserts'
+      badge: 'CUSTOM SHAPE MOLDING · APPLIANCE CRADLE',
+      title: 'Shape-Molded Appliance Cradle',
+      desc: 'Precision steam-molded EPS dual-cavity appliance & motor protective cradle with structural ribbing and alignment bosses.',
+      cavity: 'Custom Cavity Geometry',
+      outer: 'Custom Aluminum Die',
+      quote: 'contact.html?product=Custom+Shape+Molded+EPS+Inserts'
+    },
+    'shape-topbottom': {
+      img: 'assets/img/products/shape-molded-top-bottom.jpg',
+      cad: false,
+      badge: 'CUSTOM SHAPE MOLDING · TOP & BOTTOM PAIR',
+      title: 'Shape-Molded Top & Bottom Inserts',
+      desc: 'Matched pair of high-density EPS protective inserts featuring center-aperture TOP ring and embossed contoured BOTTOM support base.',
+      cavity: 'Matched Top & Bottom',
+      outer: 'Custom Density & Size',
+      quote: 'contact.html?product=Custom+Shape+Molded+EPS+Inserts'
     }
   };
 

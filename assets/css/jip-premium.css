@@ -919,24 +919,24 @@ ul.jip-list-reset {
 @keyframes jipLineRevealRight {
   0% {
     opacity: 0;
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-12px 100% -12px -12px);
   }
 
   100% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-12px -12px -12px -12px);
   }
 }
 
 @keyframes jipLineRevealLeft {
   0% {
     opacity: 0;
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(-12px -12px -12px 100%);
   }
 
   100% {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-12px -12px -12px -12px);
   }
 }
 
@@ -1190,9 +1190,9 @@ ul.jip-list-reset {
   aspect-ratio: 16 / 9;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: brightness(1.035) contrast(1.06);
-  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000000 62%, transparent 98%);
-  mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000000 62%, transparent 98%);
+  filter: contrast(1.04);
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000000 72%, transparent 99%);
+  mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000000 72%, transparent 99%);
   transition: transform 0.6s var(--jip-ease);
 }
 
@@ -1289,54 +1289,56 @@ ul.jip-list-reset {
 .jip-callout__line::after {
   content: '';
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--jip-crimson);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.96), 0 2px 8px rgba(215, 0, 6, 0.38);
 }
 
 .jip-callout--tl {
-  top: 28px;
-  left: 24px;
+  top: 26px;
+  left: 20px;
 }
 
 .jip-callout--tl .jip-callout__line {
   top: 16px;
-  left: calc(100% + 4px);
-  width: 82px;
-  height: 48px;
+  left: calc(100% + 6px);
+  width: 158px;
+  height: 54px;
   border-top: 1.5px solid var(--jip-crimson);
   border-right: 1.5px solid var(--jip-crimson);
+  border-top-right-radius: 6px;
 }
 
 .jip-callout--tl .jip-callout__line::after {
-  bottom: -4px;
-  right: -4px;
+  bottom: -5px;
+  right: -5.25px;
 }
 
 .jip-callout--bl {
-  bottom: 72px;
+  bottom: 84px;
   left: 6px;
 }
 
 .jip-callout--bl .jip-callout__line {
-  top: 14px;
-  left: calc(100% + 4px);
-  width: 96px;
-  height: 36px;
+  top: 15px;
+  left: calc(100% + 6px);
+  width: 162px;
+  height: 22px;
   border-top: 1.5px solid var(--jip-crimson);
   border-right: 1.5px solid var(--jip-crimson);
+  border-top-right-radius: 6px;
 }
 
 .jip-callout--bl .jip-callout__line::after {
-  bottom: -4px;
-  right: -4px;
+  bottom: -5px;
+  right: -5.25px;
 }
 
 .jip-callout--tr {
-  top: 48px;
-  right: 20px;
+  top: 44px;
+  right: 16px;
   align-items: flex-end;
 }
 
@@ -1346,16 +1348,17 @@ ul.jip-list-reset {
 
 .jip-callout--tr .jip-callout__line {
   top: 16px;
-  right: calc(100% + 4px);
-  width: 78px;
-  height: 46px;
+  right: calc(100% + 6px);
+  width: 112px;
+  height: 64px;
   border-top: 1.5px solid var(--jip-crimson);
   border-left: 1.5px solid var(--jip-crimson);
+  border-top-left-radius: 6px;
 }
 
 .jip-callout--tr .jip-callout__line::after {
-  bottom: -4px;
-  left: -4px;
+  bottom: -5px;
+  left: -5.25px;
 }
 
 /* Carousel Prev / Next Arrows & Bottom Dots */
